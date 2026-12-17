@@ -86,18 +86,28 @@ async def create_agent(..., user: User = Depends(require_permission("agent:*")))
 
 | 模块 | 查看 | 写操作 | 说明 |
 |------|------|-------|------|
-| user | `user:list` | `user:create` / `user:update` / `user:delete` / `role:assign` | 沿用现有 5 条 |
-| role | `role:list` | `role:*` | 角色的增删改 + 分配权限统一用 `role:*`（新增 1 条，替代目前缺失的角色管理码） |
-| permission | `permission:list` | `permission:*` | 权限的增删改（新增 1 条） |
-| agent | `agent:list`（新增） | `agent:*` | CRUD、版本管理、发布、启停、测试 |
-| model | `model:list`（新增） | `model:*` | 模型/供应商 CRUD、连接测试 |
-| prompt | `prompt:list`（新增） | `prompt:*` | CRUD、版本、发布 |
-| knowledge | `knowledge:list`（新增） | `knowledge:*` | 知识库/文档/分段/检索测试 |
-| tool | `tool:list`（新增） | `tool:*` | 工具 CRUD、测试、启停 |
-| conversation | `conversation:list`（新增） | — | 对话日志只读，随后端实现启用（占位，本期接口不校验） |
-| analytics | `analytics:list`（新增） | — | 同上 |
+| user | `user:list` | `user:create` / `user:update` / `user:delete` / `role:assign` | 现有 5 条，全部保留 |
+| role | `role:list` | `role:*`（**新增**） | 角色增删改 + 分配权限统一用 `role:*`，补上角色管理码缺失 |
+| permission | `permission:list` | `permission:*`（**新增**） | 权限增删改用 `permission:*` |
+| agent | `agent:list`（**新增**） | `agent:*` | 查看权与管理权分离，只读角色可看列表 |
+| model | `model:list`（**新增**） | `model:*` | 同上 |
+| prompt | `prompt:list`（**新增**） | `prompt:*` | 同上 |
+| knowledge | `knowledge:list`（**新增**） | `knowledge:*` | 同上 |
+| tool | `tool:list`（**新增**） | `tool:*` | 同上 |
+| conversation | `conversation:list`（预留，本期不创建） | — | 随后端实现落地 |
+| analytics | `analytics:list`（预留，本期不创建） | — | 随后端实现落地 |
 
-**数据变更**：`init_data.py` 的 `PERM_DEFS` 按上表扩充（12 → 22 条）；`operator` 角色的查看权限集合（`viewer_perms`）扩充为全部 `*:list` 条目；`admin` 角色继续授予全部权限。已存在的 12 条不动（幂等初始化按 code 去重，新增直接追加）。
+**本期权限数据合计 19 条** = 现有 12 条 + 新增 7 条（5 个 `module:list` + `role:*` + `permission:*`）。
+
+**数据变更**：`init_data.py` 的 `PERM_DEFS` 追加上述 7 条（幂等初始化按 code 去重，重跑不受影响）；`operator` 角色的查看权限集合（`viewer_perms`）扩充为 8 条——原有 3 条 + 新增 5 个业务模块的 `list`：
+
+```python
+viewer_perms = {"user:list", "role:list", "permission:list",
+                "agent:list", "model:list", "prompt:list",
+                "knowledge:list", "tool:list"}
+```
+
+效果：operator = 全平台只读（列表可看，任何写操作 403）；`role:*` / `permission:*` 仅授予 admin 角色，即角色/权限的管理权不开放给 operator。`admin` 角色继续授予全部 19 条；admin 用户另由 `is_superuser` 直通，不依赖权限数据。
 
 ### 2.5 接口 → 权限码映射表
 
@@ -116,7 +126,7 @@ async def create_agent(..., user: User = Depends(require_permission("agent:*")))
 | 工具 | `GET /tools` | `tool:list` | 其余 → `tool:*` |
 | 认证/验证码 | `POST /auth/login`、`GET/POST /captcha` | 公开接口，不加权限 | — |
 
-> 说明：现有 `init_data.py` 中 `agent:*` 等权限的 `description`（如"Agent 的增删改查与版本管理"）表明 `*` 语义即模块全权，与 §2.3 通配规则自洽；新增的 `module:list` 是为"只读角色"（如 operator）预留的查看权，避免"不给 `agent:*` 就完全看不到 Agent 列表"。【我的决策，可改：若希望"查看必须持有模块管理权"，可去掉 `module:list` 条目，映射表中"查看所需"统一为 `模块:*`】
+> 说明：现有 `init_data.py` 中 `agent:*` 等权限的 `description`（如"Agent 的增删改查与版本管理"）表明 `*` 语义即模块全权，与 §2.3 通配规则自洽。查看权与管理权分离（`module:list` + `module:*`）是本期定稿方案：operator 持有全部 `list` 即全平台只读，`role:*` / `permission:*` 仅 admin 角色持有。
 
 ### 2.6 前端配套
 
@@ -140,7 +150,7 @@ async def create_agent(..., user: User = Depends(require_permission("agent:*")))
 
 ## 三、范围之外的说明
 
-- 会话 / 统计两个前端模块目前为纯 Mock，后端未实现；其权限码（`conversation:list`、`analytics:list`）本期只在目录中占位并写入权限数据，接口校验随后端实现落地。
+- 会话 / 统计两个前端模块目前为纯 Mock，后端未实现；其权限码（`conversation:list`、`analytics:list`）仅在 §2.4 目录中**预留名称，本期不创建权限数据**，随后端模块实现时一并加入 `PERM_DEFS`。
 - 业务模块的接口清单以各模块 `api.py` 实际注册的路由为准，映射规则即 §2.5 两条（读→`list`，写→`*`），无需逐端点列举。
 
 ## 四、验收标准
