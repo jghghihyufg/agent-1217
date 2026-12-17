@@ -52,6 +52,19 @@
 
 提交为单行中文摘要（如 "知识库文件上传完成"、"rbac 模块基础功能完成"）。分支命名 `Feat_xxx`；PR 流程：Fork → 功能分支 → 提交 → 创建 PR。
 
+### 产物交付流水线（slash 命令：`/rongchuang-review-commit-push`）
+
+命令定义在 `.claude/commands/rongchuang-review-commit-push.md`。本项目所有生成产物（文档、代码、脚本等）一律走此三步流水线；触发方式二选一：**输入 slash 命令 `/rongchuang-review-commit-push`**，或**说出该命令名**（`rongchuang-review-commit-push`），均视为触发下述完整流程，必须按顺序执行三步：
+
+1. **双智能体并行审核**：并行启动两个已注册的子智能体（定义在 `.claude/agents/`，通过 Agent 工具的 `subagent_type` 按注册名调用）审查本次产物——
+   - 子智能体①（`subagent_type: ai-review-agent`，即 AI-Review-Agent），任务内容固定为：**「你帮我审查一遍」**。由 AI 站在独立审查者视角完整审查产物：正确性、与代码/文档现状的一致性、遗漏、潜在风险。
+   - 子智能体②（`subagent_type: my-review-agent`，即 My-Review-Agent），任务内容固定为：**「我自己审查一遍」**。站在用户本人的视角与标准，把产物完整审查一遍：是否符合预期、改动是否可接受、决策是否需要用户拍板，生成便于人工快速自审的清单。
+   - 两个子智能体并行启动；汇总两份审查结论，一并汇报给用户；在用户明确确认「审核通过」之前，**不提交、不推送**。
+2. **本地 git 提交**：审核通过后，将**所有**产物提交到本地 git 仓库（只 add 本次产物相关文件，不带入无关改动）；**commit 消息由用户指定**——提交前必须先询问用户，拿到指定消息后再执行 `git commit`。
+3. **推送远程 GitHub**：本地提交成功后，立即推送到远程 GitHub 仓库（远程名 `github`，即 `git push github <当前分支>`）。
+
+注意：git 身份在本仓库使用仓库级配置 `user.name=ai` / `user.email=ai@local`（全局未配置）；GitHub 推送可能需要浏览器完成一次认证授权。
+
 ### 环境与配置
 
 - 复制 `.env.example` → `.env`；设置经 `BaseSettings` 加载，`core/config.py:get_settings()` 为 `lru_cache` 单例
