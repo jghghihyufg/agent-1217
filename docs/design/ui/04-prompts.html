@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prompt 管理 · 辰光 Agent 平台</title>
+  <link rel="stylesheet" href="css/chenguang.css">
+</head>
+<body data-page="prompts" data-crumb="智能体|Prompt 管理">
+  <div class="app">
+    <aside id="sidebar-slot"></aside>
+    <div class="main">
+      <header id="topbar-slot"></header>
+      <div class="content" data-pane-scope="prompts">
+
+        <div class="pane" data-pane="plist" id="pane-plist">
+          <div class="page-head">
+            <div>
+              <h1>Prompt 管理</h1>
+              <p class="sub">提示词模板的版本化管理：草稿 → 发布 → 回滚</p>
+            </div>
+            <div class="actions"><button class="btn primary" data-modal-open="m-prompt">新建提示词</button></div>
+          </div>
+
+          <div class="card flat">
+            <div class="filterbar pad">
+              <input class="input search-sm" placeholder="搜索名称 / 内容…">
+              <div class="chip-row">
+                <button class="fchip on">全部 · 16</button>
+                <button class="fchip">客服域</button>
+                <button class="fchip">法务域</button>
+                <button class="fchip">研发域</button>
+                <button class="fchip">通用</button>
+              </div>
+            </div>
+            <table class="tbl">
+              <thead><tr><th>提示词</th><th>分类</th><th>当前版本</th><th>使用量</th><th>状态</th><th>更新时间</th><th></th></tr></thead>
+              <tbody>
+                <tr data-detail="pdetail">
+                  <td><div class="cell-main">CS_FAQ_ANSWER</div><div class="cell-sub">客服高频问题标准应答模板</div></td>
+                  <td><span class="tag brand">客服域</span></td>
+                  <td class="mono">v3.2</td><td>12,846</td>
+                  <td><span class="chip ok"><span class="chip-text">已发布</span></span></td>
+                  <td>2026-12-17</td>
+                  <td class="cell-actions"><button class="btn sm" data-toast-click="预览面板为原型占位">预览</button><button class="btn sm" data-toast-click="v3.3 已发布，立即生效">发布</button><button class="btn sm" data-toast-click="已回滚到 v3.1">回滚</button></td>
+                </tr>
+                <tr data-detail="pdetail">
+                  <td><div class="cell-main">CONTRACT_SUMMARY</div><div class="cell-sub">合同要点提取与风险标注</div></td>
+                  <td><span class="tag">法务域</span></td>
+                  <td class="mono">v1.5</td><td>4,210</td>
+                  <td><span class="chip ok"><span class="chip-text">已发布</span></span></td>
+                  <td>2026-12-11</td>
+                  <td class="cell-actions"><button class="btn sm" data-toast-click="预览面板为原型占位">预览</button><button class="btn sm" data-toast-click="v1.6 已发布">发布</button><button class="btn sm" data-toast-click="已回滚到 v1.4">回滚</button></td>
+                </tr>
+                <tr data-detail="pdetail">
+                  <td><div class="cell-main">CODE_REVIEW_CRITIC</div><div class="cell-sub">代码评审意见生成（严谨模式）</div></td>
+                  <td><span class="tag">研发域</span></td>
+                  <td class="mono">v2.0</td><td>2,874</td>
+                  <td><span class="chip warn"><span class="chip-text">草稿</span></span></td>
+                  <td>2026-12-15</td>
+                  <td class="cell-actions"><button class="btn sm" data-toast-click="草稿已保存">编辑</button><button class="btn sm" data-toast-click="v2.0 已发布">发布</button></td>
+                </tr>
+                <tr data-detail="pdetail">
+                  <td><div class="cell-main">GENERIC_TASK</div><div class="cell-sub">通用任务拆解与执行框架</div></td>
+                  <td><span class="tag">通用</span></td>
+                  <td class="mono">v1.2</td><td>9,431</td>
+                  <td><span class="chip ok"><span class="chip-text">已发布</span></span></td>
+                  <td>2026-11-28</td>
+                  <td class="cell-actions"><button class="btn sm" data-toast-click="预览面板为原型占位">预览</button><button class="btn sm" data-toast-click="v1.3 已发布">发布</button></td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="pager"><span class="info">共 16 条</span><button disabled>‹</button><button class="on">1</button><button>2</button><button>›</button></div>
+          </div>
+        </div>
+
+        <!-- 详情 -->
+        <div class="pane" data-pane="pdetail" hidden>
+          <div class="page-head">
+            <div>
+              <h1>CS_FAQ_ANSWER <span class="tag brand h1-tag">客服域</span></h1>
+              <p class="sub">客服高频问题标准应答模板 · 使用量 12,846 · 当前版本 v3.2（已发布）</p>
+            </div>
+            <div class="actions">
+              <button class="btn" data-toast-click="已回滚到 v3.1">回滚到上一版本</button>
+              <button class="btn primary" data-toast-click="v3.3 已发布，立即生效">发布新版本</button>
+            </div>
+          </div>
+
+          <div class="grid c2">
+            <div class="card stack">
+              <h3>内容 <span class="tag">v3.2 · 已发布</span></h3>
+              <pre class="textarea codebox"># 角色
+你是「辰光」智能客服，代表商家回答用户咨询。
+
+# 规则
+1. 仅依据【检索资料】与【变量区】回答，资料未覆盖时明确告知用户并引导转人工。
+2. 语气专业、简洁，单条回复不超过 120 字。
+3. 涉及退换货政策必须附带 policy_ref 引用。
+
+# 变量
+- order_status: 订单状态
+- sla_deadline: 服务承诺时限
+- faq_context: 检索资料（Top 8）</pre>
+              <form data-toast="内容已保存为新草稿版本"><button class="btn" type="submit">另存为草稿</button></form>
+            </div>
+
+            <div class="card stack">
+              <h3>版本历史</h3>
+              <div class="vline">
+                <div class="vnode cur">
+                  <div class="vt">v3.2 <span class="tag brand">当前</span></div>
+                  <p>新增 sla_deadline 变量；明确资料未覆盖时转人工话术。</p>
+                  <div class="meta">2026-12-17 16:02 · 张明 · 已发布</div>
+                </div>
+                <div class="vnode">
+                  <div class="vt">v3.1</div>
+                  <p>压缩回复上限 150 → 120 字；语气词白名单收窄。</p>
+                  <div class="meta">2026-12-01 10:44 · 张明 · 已发布</div>
+                </div>
+                <div class="vnode">
+                  <div class="vt">v3.0</div>
+                  <p>架构重构：角色 / 规则 / 变量三段式；引入 policy_ref 引用。</p>
+                  <div class="meta">2026-10-22 14:18 · 李婷 · 已发布</div>
+                </div>
+              </div>
+              <h3 class="mt-18">变量说明</h3>
+              <table class="tbl plain">
+                <tbody>
+                  <tr><td class="mono">order_status</td><td>订单当前状态，取值 paid / shipped / done</td></tr>
+                  <tr><td class="mono">sla_deadline</td><td>服务承诺时限（ISO 8601）</td></tr>
+                  <tr><td class="mono">faq_context</td><td>知识库检索 Top 8 片段，JSON 数组</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- 新建提示词 -->
+  <div class="modal-veil" id="m-prompt" hidden>
+    <div class="modal lg">
+      <header><h4>新建提示词</h4><button class="x" data-modal-close>×</button></header>
+      <div class="body">
+        <div class="field"><label>名称<span class="req">*</span></label><input class="input" value="SALE_LEAD_SCORE"></div>
+        <div class="grid c2">
+          <div class="field"><label>分类</label>
+            <select class="select"><option>客服域</option><option>法务域</option><option>研发域</option><option selected>通用</option></select>
+          </div>
+          <div class="field"><label>变量（逗号分隔）</label><input class="input" value="lead_source, deal_amount"></div>
+        </div>
+        <div class="field"><label>内容<span class="req">*</span></label>
+          <textarea class="textarea form-md"># 角色
+你是销售线索评分员，基于【lead_source】【deal_amount】输出 0-100 分及理由…</textarea>
+        </div>
+      </div>
+      <footer>
+        <button class="btn ghost" data-modal-close>取消</button>
+        <button class="btn" data-toast-click="试运行完成，耗时 2.1 s">试运行</button>
+        <form data-toast="提示词已创建（草稿）"><button class="btn primary" type="submit">保存草稿</button></form>
+      </footer>
+    </div>
+  </div>
+
+  <script src="js/chenguang.js"></script>
+</body>
+</html>

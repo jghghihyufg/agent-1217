@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>工具编排 · 辰光 Agent 平台</title>
+  <link rel="stylesheet" href="css/chenguang.css">
+</head>
+<body data-page="tools" data-crumb="知识与工具|工具编排">
+  <div class="app">
+    <aside id="sidebar-slot"></aside>
+    <div class="main">
+      <header id="topbar-slot"></header>
+      <div class="content">
+        <div class="page-head">
+          <div>
+            <h1>工具编排</h1>
+            <p class="sub">内置函数、HTTP API 与自定义工具的注册、启停与连通测试</p>
+          </div>
+          <div class="actions">
+            <button class="btn" data-modal-open="m-test">批量连通测试</button>
+            <button class="btn primary" data-modal-open="m-tool">注册工具</button>
+          </div>
+        </div>
+
+        <div class="grid c4 mb-16">
+          <div class="card kpi"><div class="label">工具总数</div><div class="value">26</div><div class="delta">内置 6 · HTTP API 15 · 自定义 5</div></div>
+          <div class="card kpi"><div class="label">启用中</div><div class="value">18</div><div class="delta"><span class="up">+2</span> 本周新启用</div></div>
+          <div class="card kpi"><div class="label">调用 · 今日</div><div class="value">4,860</div><div class="delta">平均耗时 212 ms</div></div>
+          <div class="card kpi"><div class="label">失败率 · 今日</div><div class="value">2.1%</div><div class="delta"><span class="down">+0.8%</span> 主要来自工单系统 API</div></div>
+        </div>
+
+        <div class="card flat">
+          <div class="filterbar pad">
+            <input class="input search-sm" placeholder="搜索工具名称…">
+            <div class="chip-row">
+              <button class="fchip on">全部 · 26</button>
+              <button class="fchip">内置</button>
+              <button class="fchip">HTTP API</button>
+              <button class="fchip">自定义</button>
+              <button class="fchip">已停用 · 8</button>
+            </div>
+          </div>
+          <table class="tbl">
+            <thead><tr><th>工具</th><th>类型</th><th>端点 / 函数</th><th>今日调用</th><th>平均耗时</th><th>状态</th><th></th></tr></thead>
+            <tbody>
+              <tr>
+                <td><div class="cell-main">订单查询</div><div class="cell-sub">电商域</div></td>
+                <td><span class="tag brand">HTTP API</span></td>
+                <td class="mono">POST /api/orders/query</td>
+                <td><b>1,204</b></td><td class="mono">186 ms</td>
+                <td><span class="chip ok"><span class="chip-text">启用</span></span></td>
+                <td class="cell-actions"><button class="btn sm" data-toast-click="测试通过：200 OK · 186 ms">测试</button><button class="btn sm" data-toast-click="工具已停用">停用</button><button class="btn sm" data-toast-click="编辑面板为原型占位">编辑</button></td>
+              </tr>
+              <tr>
+                <td><div class="cell-main">工单系统 API</div><div class="cell-sub">运维域</div></td>
+                <td><span class="tag brand">HTTP API</span></td>
+                <td class="mono">POST https://itsm.corp/api/ticket</td>
+                <td><b>412</b></td><td class="mono t-warn">1,204 ms</td>
+                <td><span class="chip warn"><span class="chip-text">测试失败 · 已停用</span></span></td>
+                <td class="cell-actions"><button class="btn sm" data-toast-click="重试测试失败：连接超时">重试测试</button><button class="btn sm" data-toast-click="工具已启用">启用</button></td>
+              </tr>
+              <tr>
+                <td><div class="cell-main">向量检索</div><div class="cell-sub">平台内置</div></td>
+                <td><span class="tag">内置</span></td>
+                <td class="mono">kb.search(query, top_k)</td>
+                <td><b>2,380</b></td><td class="mono">94 ms</td>
+                <td><span class="chip ok"><span class="chip-text">启用</span></span></td>
+                <td class="cell-actions"><button class="btn sm" data-toast-click="工具已停用">停用</button></td>
+              </tr>
+              <tr>
+                <td><div class="cell-main">天气查询</div><div class="cell-sub">通用</div></td>
+                <td><span class="tag brand">HTTP API</span></td>
+                <td class="mono">GET https://wttr.in/{city}</td>
+                <td><b>96</b></td><td class="mono">420 ms</td>
+                <td><span class="chip ok"><span class="chip-text">启用</span></span></td>
+                <td class="cell-actions"><button class="btn sm" data-toast-click="测试通过：200 OK · 402 ms">测试</button><button class="btn sm" data-toast-click="工具已停用">停用</button></td>
+              </tr>
+              <tr>
+                <td><div class="cell-main">Excel 报表生成</div><div class="cell-sub">经营域</div></td>
+                <td><span class="tag">自定义</span></td>
+                <td class="mono">scripts.report_builder.run</td>
+                <td><b>38</b></td><td class="mono">3.2 s</td>
+                <td><span class="chip idle"><span class="chip-text">停用</span></span></td>
+                <td class="cell-actions"><button class="btn sm" data-toast-click="测试通过：200 OK · 3.1 s">测试</button><button class="btn sm" data-toast-click="工具已启用">启用</button><button class="btn sm danger" data-toast-click="工具已删除">删除</button></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="pager"><span class="info">共 26 个工具</span><button disabled>‹</button><button class="on">1</button><button>2</button><button>3</button><button>›</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 注册工具 -->
+  <div class="modal-veil" id="m-tool" hidden>
+    <div class="modal lg">
+      <header><h4>注册工具</h4><button class="x" data-modal-close>×</button></header>
+      <div class="body">
+        <div class="grid c2 gap-x">
+          <div class="field"><label>名称<span class="req">*</span></label><input class="input" value="物流轨迹查询"></div>
+          <div class="field"><label>类型<span class="req">*</span></label>
+            <select class="select"><option>HTTP API</option><option>内置</option><option>自定义函数</option></select>
+          </div>
+          <div class="field"><label>端点<span class="req">*</span></label><input class="input" value="https://logistics.corp/track"></div>
+          <div class="field"><label>认证方式</label>
+            <select class="select"><option>Bearer Token</option><option>API Key（Header）</option><option>无</option></select>
+          </div>
+        </div>
+        <div class="field">
+          <label>函数定义（JSON Schema）</label>
+          <textarea class="textarea">{
+  "name": "track_shipment",
+  "description": "根据运单号查询物流轨迹",
+  "parameters": { "tracking_no": { "type": "string", "required": true } }
+}</textarea>
+        </div>
+      </div>
+      <footer>
+        <button class="btn ghost" data-modal-close>取消</button>
+        <button class="btn" data-toast-click="测试通过：200 OK · 236 ms">测试连通</button>
+        <form data-toast="工具已注册并启用"><button class="btn primary" type="submit">注册</button></form>
+      </footer>
+    </div>
+  </div>
+
+  <div class="modal-veil" id="m-test" hidden>
+    <div class="modal">
+      <header><h4>批量连通测试</h4><button class="x" data-modal-close>×</button></header>
+      <div class="body">
+        <p class="desc mb-14">对当前 18 个启用中的工具逐一发起探测请求（每个 1 次，超时 5s）。</p>
+        <div class="stack">
+          <div class="notice">已测试 16/18 · 通过 15 · 超时 1（工单系统 API）</div>
+          <div class="bar p89"><i></i></div>
+        </div>
+      </div>
+      <footer>
+        <button class="btn ghost" data-modal-close>关闭</button>
+        <button class="btn primary" data-toast-click="连通测试完成，报告已生成">开始测试</button>
+      </footer>
+    </div>
+  </div>
+
+  <script src="js/chenguang.js"></script>
+</body>
+</html>

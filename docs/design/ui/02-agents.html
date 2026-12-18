@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agent 管理 · 辰光 Agent 平台</title>
+  <link rel="stylesheet" href="css/chenguang.css">
+</head>
+<body data-page="agents" data-crumb="智能体|Agent 管理">
+  <div class="app">
+    <aside id="sidebar-slot"></aside>
+    <div class="main">
+      <header id="topbar-slot"></header>
+      <div class="content" data-pane-scope="agents">
+
+        <div class="pane" data-pane="list" id="pane-list">
+          <div class="page-head">
+            <div>
+              <h1>Agent 管理</h1>
+              <p class="sub">Agent 全生命周期：草稿 → 发布 → 运行 / 停止 / 回滚</p>
+            </div>
+            <div class="actions">
+              <button class="btn" data-modal-open="m-import">导入配置</button>
+              <button class="btn primary" data-modal-open="m-create">新建 Agent</button>
+            </div>
+          </div>
+
+          <div class="card flat mb-16">
+            <div class="filterbar pad">
+              <input class="input search-md" placeholder="搜索 Agent 名称 / 类型…">
+              <div class="chip-row">
+                <button class="fchip on">全部 · 24</button>
+                <button class="fchip">运行中 · 12</button>
+                <button class="fchip">已停止 · 9</button>
+                <button class="fchip">草稿 · 3</button>
+              </div>
+              <span class="filter-note">按名称、类型、状态筛选</span>
+            </div>
+            <table class="tbl">
+              <thead>
+                <tr><th>Agent</th><th>类型</th><th>绑定模型</th><th>状态</th><th>7 日调用</th><th>成功率</th><th>版本</th><th></th></tr>
+              </thead>
+              <tbody>
+                <tr data-detail="detail-1">
+                  <td><div class="cell-main">客服问答助手</div><div class="cell-sub">客服域 · 知识检索增强</div></td>
+                  <td><span class="tag brand">对话型</span></td>
+                  <td class="mono">deepseek-v3</td>
+                  <td><span class="chip ok"><span class="chip-text">运行中</span></span></td>
+                  <td><b>4,207</b></td>
+                  <td><span class="bar-cell"><span class="bar p99"><i></i></span><span class="pct">99.1%</span></span></td>
+                  <td class="mono">v2.3</td>
+                  <td class="cell-actions"><button class="btn sm" data-toast-click="「客服问答助手」已停止（原型演示）">启动/停止</button><button class="btn sm" data-toast-click="配置已发布为 v2.4">发布</button><button class="btn sm danger" data-modal-open="m-delete">删除</button></td>
+                </tr>
+                <tr data-detail="detail-2">
+                  <td><div class="cell-main">合同摘要 Agent</div><div class="cell-sub">法务域 · 长文摘要</div></td>
+                  <td><span class="tag brand">任务型</span></td>
+                  <td class="mono">claude-sonnet-5.5</td>
+                  <td><span class="chip ok"><span class="chip-text">运行中</span></span></td>
+                  <td><b>1,892</b></td>
+                  <td><span class="bar-cell"><span class="bar p97"><i></i></span><span class="pct">97.4%</span></span></td>
+                  <td class="mono">v1.5</td>
+                  <td class="cell-actions"><button class="btn sm" data-toast-click="「合同摘要 Agent」已停止（原型演示）">启动/停止</button><button class="btn sm" data-toast-click="配置已发布为 v1.6">发布</button><button class="btn sm danger" data-toast-click="Agent 已删除">删除</button></td>
+                </tr>
+                <tr data-detail="detail-3">
+                  <td><div class="cell-main">研发代码评审</div><div class="cell-sub">研发域 · 代码分析</div></td>
+                  <td><span class="tag brand">任务型</span></td>
+                  <td class="mono">gpt-5.2-codex</td>
+                  <td><span class="chip warn"><span class="chip-text">已停止</span></span></td>
+                  <td><b>1,204</b></td>
+                  <td><span class="bar-cell"><span class="bar p88"><i class="warn"></i></span><span class="pct">88.2%</span></span></td>
+                  <td class="mono">v1.1</td>
+                  <td class="cell-actions"><button class="btn sm" data-toast-click="「研发代码评审」已启动">启动/停止</button><button class="btn sm" data-toast-click="配置已发布为 v1.2">发布</button><button class="btn sm danger" data-toast-click="Agent 已删除">删除</button></td>
+                </tr>
+                <tr data-detail="detail-1">
+                  <td><div class="cell-main">报表解读助手</div><div class="cell-sub">经营域 · 数据解读</div></td>
+                  <td><span class="tag">混合</span></td>
+                  <td class="mono">glm-4-flash</td>
+                  <td><span class="chip idle"><span class="chip-text">草稿</span></span></td>
+                  <td>—</td>
+                  <td>—</td>
+                  <td class="mono">v0.9</td>
+                  <td class="cell-actions"><button class="btn sm" data-toast-click="草稿已保存">编辑</button><button class="btn sm" data-toast-click="草稿已发布为 v1.0">发布</button><button class="btn sm danger" data-toast-click="Agent 已删除">删除</button></td>
+                </tr>
+                <tr data-detail="detail-2">
+                  <td><div class="cell-main">工单分派机器人</div><div class="cell-sub">运维域 · 自动分派</div></td>
+                  <td><span class="tag">自动化</span></td>
+                  <td class="mono">deepseek-v3</td>
+                  <td><span class="chip ok"><span class="chip-text">运行中</span></span></td>
+                  <td><b>632</b></td>
+                  <td><span class="bar-cell"><span class="bar p95"><i></i></span><span class="pct">95.0%</span></span></td>
+                  <td class="mono">v1.0</td>
+                  <td class="cell-actions"><button class="btn sm" data-toast-click="「工单分派机器人」已停止（原型演示）">启动/停止</button><button class="btn sm" data-toast-click="配置已发布为 v1.1">发布</button><button class="btn sm danger" data-toast-click="Agent 已删除">删除</button></td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="pager">
+              <span class="info">共 24 个 Agent · 第 1 / 5 页</span>
+              <button disabled>‹</button><button class="on">1</button><button>2</button><button>3</button><button>4</button><button>5</button><button>›</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 详情 -->
+        <div class="pane" data-pane="detail-1" hidden>
+          <div class="page-head">
+            <div>
+              <h1>客服问答助手 <span class="chip ok h1-tag xs"><span class="chip-text">运行中</span></span></h1>
+              <p class="sub">客服域 · 知识检索增强 · 最近更新 2026-12-17 16:20 · 负责人 张明</p>
+            </div>
+            <div class="actions">
+              <button class="btn" data-toast-click="配置已回滚到上一版本">回滚</button>
+              <button class="btn" data-toast-click="Agent 已停止">停止</button>
+              <button class="btn primary" data-toast-click="配置已发布为 v2.4">发布新版本</button>
+            </div>
+          </div>
+
+          <div class="tabs">
+            <button class="tab on" data-pane="d1-basic" role="tab">基本配置</button>
+            <button class="tab" data-pane="d1-model" role="tab">模型与提示词</button>
+            <button class="tab" data-pane="d1-kb" role="tab">知识库关联</button>
+            <button class="tab" data-pane="d1-versions" role="tab">版本历史</button>
+          </div>
+
+          <div class="grid c2">
+            <div class="pane card" data-pane="d1-basic" id="d1-basic">
+              <h3>基本配置</h3>
+              <div class="field"><label>名称</label><input class="input" value="客服问答助手"></div>
+              <div class="field"><label>类型</label>
+                <select class="select"><option>对话型</option><option>任务型</option><option>自动化</option><option>混合</option></select>
+              </div>
+              <div class="field"><label>系统提示词模板 <a class="field-link" href="04-prompts.html">前往 Prompt 管理 ›</a></label>
+                <select class="select"><option>CS_FAQ_ANSWER（v3.2）</option><option>CS_GENERIC_QA（v1.0）</option></select>
+              </div>
+              <div class="field"><label>变量</label>
+                <textarea class="textarea" readonly>{"top_k": 8, "temperature": 0.3, "max_tokens": 2048}</textarea>
+                <div class="hint">temperature 与 top_k 影响回答发散度，客服场景建议 0.2–0.4。</div>
+              </div>
+              <form data-toast="基本配置已保存"><button class="btn primary" type="submit">保存配置</button></form>
+            </div>
+
+            <div class="pane card stack" data-pane="d1-model" hidden>
+              <h3>绑定模型</h3>
+              <div class="field"><label>主模型 <a class="field-link" href="03-models.html">模型管理 ›</a></label>
+                <select class="select"><option>deepseek-v3（DeepSeek）</option><option>claude-sonnet-5.5（Anthropic）</option><option>glm-4-flash（智谱）</option></select>
+              </div>
+              <div class="field"><label>失败回退模型</label>
+                <select class="select"><option>qwen3-max（通义）</option><option>deepseek-v3.2</option></select>
+              </div>
+              <div class="field"><label>Temperature / 最大 tokens</label>
+                <div class="grid c2"><input class="input" value="0.3"><input class="input" value="2048"></div>
+              </div>
+            </div>
+
+            <div class="pane card" data-pane="d1-kb" hidden>
+              <h3>知识库关联 <a class="more" href="05-knowledge.html">知识库管理 ›</a></h3>
+              <table class="tbl plain">
+                <thead><tr><th>知识库</th><th>文档数</th><th>检索策略</th><th></th></tr></thead>
+                <tbody>
+                  <tr><td class="cell-main">产品手册</td><td>412</td><td class="mono">向量 + 关键词 混合</td><td class="cell-actions"><button class="btn sm" data-toast-click="已移除知识库「产品手册」">移除</button></td></tr>
+                  <tr><td class="cell-main">售后政策库</td><td>186</td><td class="mono">向量召回</td><td class="cell-actions"><button class="btn sm" data-toast-click="已移除知识库「售后政策库」">移除</button></td></tr>
+                </tbody>
+              </table>
+              <form data-toast="已添加知识库「退换货流程」"><button class="btn" type="submit">+ 添加知识库</button></form>
+            </div>
+
+            <div class="pane card" data-pane="d1-versions" hidden>
+              <h3>版本历史</h3>
+              <div class="vline">
+                <div class="vnode cur">
+                  <div class="vt">v2.3 <span class="tag brand">当前版本</span></div>
+                  <p>接入售后政策库，top_k 提升至 8；温度 0.35 → 0.3。</p>
+                  <div class="meta">2026-12-17 16:20 · 张明 · 发布</div>
+                </div>
+                <div class="vnode">
+                  <div class="vt">v2.2</div>
+                  <p>失败回退模型改为 qwen3-max；新增超时 30s 截断。</p>
+                  <div class="meta">2026-11-30 09:12 · 李婷 · 发布</div>
+                </div>
+                <div class="vnode">
+                  <div class="vt">v2.1</div>
+                  <p>切换主模型 deepseek-v3；提示词模板升级 v3.0。</p>
+                  <div class="meta">2026-11-02 14:40 · 张明 · 发布</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 详情二（占位） -->
+        <div class="pane" data-pane="detail-2" hidden>
+          <div class="notice mb-16">「合同摘要 Agent」详情面板：配置结构与「客服问答助手」一致，此处为原型占位。</div>
+          <div class="card empty">
+            <svg class="ic lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v3M5 21c.8-3.4 3.6-5.5 7-5.5s6.2 2.1 7 5.5"/></svg>
+            <p>返回「Agent 管理」列表，点击其他行查看对应详情。</p>
+            <button class="btn" data-go-back="list">返回列表</button>
+          </div>
+        </div>
+
+        <!-- 详情三（占位） -->
+        <div class="pane" data-pane="detail-3" hidden>
+          <div class="notice mb-16">「研发代码评审」详情面板：配置结构与「客服问答助手」一致，此处为原型占位。</div>
+          <div class="card empty">
+            <svg class="ic lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v3M5 21c.8-3.4 3.6-5.5 7-5.5s6.2 2.1 7 5.5"/></svg>
+            <p>返回「Agent 管理」列表，点击其他行查看对应详情。</p>
+            <button class="btn" data-go-back="list">返回列表</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- 新建 Agent -->
+  <div class="modal-veil" id="m-create" hidden>
+    <div class="modal lg">
+      <header><h4>新建 Agent</h4><button class="x" data-modal-close>×</button></header>
+      <div class="body">
+        <div class="grid c2 gap-x">
+          <div class="field"><label>名称<span class="req">*</span></label><input class="input" placeholder="例如：销售线索评分助手"></div>
+          <div class="field"><label>类型<span class="req">*</span></label>
+            <select class="select"><option>对话型</option><option>任务型</option><option>自动化</option><option>混合</option></select>
+          </div>
+          <div class="field"><label>主模型<span class="req">*</span></label>
+            <select class="select"><option>deepseek-v3（DeepSeek）</option><option>claude-sonnet-5.5（Anthropic）</option><option>gpt-5.2（OpenAI）</option></select>
+          </div>
+          <div class="field"><label>提示词模板</label>
+            <select class="select"><option>不使用模板</option><option>GENERIC_TASK（v1.2）</option><option>CS_GENERIC_QA（v1.0）</option></select>
+          </div>
+          <div class="field col-span-2"><label>描述</label><textarea class="textarea form-sm" placeholder="说明该 Agent 的用途、服务人群与边界"></textarea></div>
+        </div>
+      </div>
+      <footer>
+        <button class="btn ghost" data-modal-close>取消</button>
+        <form data-toast="Agent 已创建，当前为草稿状态"><button class="btn primary" type="submit">创建</button></form>
+      </footer>
+    </div>
+  </div>
+
+  <!-- 删除确认 -->
+  <div class="modal-veil" id="m-delete" hidden>
+    <div class="modal">
+      <header><h4>删除 Agent</h4><button class="x" data-modal-close>×</button></header>
+      <div class="body">
+        <p class="desc">删除后该 Agent 的配置与历史版本将不可恢复，近 7 日调用数据保留于统计模块。确定删除「客服问答助手」吗？</p>
+      </div>
+      <footer>
+        <button class="btn ghost" data-modal-close>取消</button>
+        <button class="btn danger" data-toast-click="Agent 已删除">确认删除</button>
+      </footer>
+    </div>
+  </div>
+
+  <script src="js/chenguang.js"></script>
+</body>
+</html>

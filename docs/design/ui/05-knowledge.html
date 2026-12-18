@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>知识库 · 辰光 Agent 平台</title>
+  <link rel="stylesheet" href="css/chenguang.css">
+</head>
+<body data-page="knowledge" data-crumb="知识与工具|知识库">
+  <div class="app">
+    <aside id="sidebar-slot"></aside>
+    <div class="main">
+      <header id="topbar-slot"></header>
+      <div class="content" data-pane-scope="kb">
+
+        <!-- 列表 -->
+        <div class="pane" data-pane="klist" id="klist">
+          <div class="page-head">
+            <div>
+              <h1>知识库</h1>
+              <p class="sub">文档解析、分段、向量检索与检索调优</p>
+            </div>
+            <div class="actions"><button class="btn primary" data-modal-open="m-kb">新建知识库</button></div>
+          </div>
+
+                      <div class="grid c3">
+            <div class="card clickable kb-card" data-goto="kb1">
+              <div class="kb-head">
+                <span class="tag brand">产品域</span><b>产品手册</b>
+              </div>
+              <div class="kb-meta">412 个文档 · 9,864 段 · 向量检索</div>
+              <div class="bar p100"><i></i></div>
+              <div class="kb-foot">
+                <span>解析完成 409/412</span><span class="chip ok xs"><span class="chip-text">正常</span></span>
+              </div>
+            </div>
+            <div class="card clickable kb-card" data-goto="kb2">
+              <div class="kb-head">
+                <span class="tag">售后域</span><b>售后政策库</b>
+              </div>
+              <div class="kb-meta">186 个文档 · 4,102 段 · 向量召回</div>
+              <div class="bar p86"><i class="warn"></i></div>
+              <div class="kb-foot">
+                <span>解析中 15/186</span><span class="chip warn xs"><span class="chip-text">解析中</span></span>
+              </div>
+            </div>
+            <div class="card clickable kb-card" data-goto="kb3">
+              <div class="kb-head">
+                <span class="tag">研发域</span><b>内部技术规范</b>
+              </div>
+              <div class="kb-meta">264 个文档 · 7,531 段 · 混合检索</div>
+              <div class="bar p100"><i></i></div>
+              <div class="kb-foot">
+                <span>3 个文档解析失败</span><span class="chip warn xs"><span class="chip-text">部分失败</span></span>
+              </div>
+            </div>
+          </div>
+<!-- 详情 -->
+        <div class="pane" data-pane="kb1" hidden>
+          <div class="page-head">
+            <div>
+              <h1>产品手册 <a class="back-link" data-go-back="klist">‹ 返回知识库列表</a></h1>
+              <p class="sub">产品域 · 嵌入模型 qwen3-embedding · 向量 + 关键词混合检索</p>
+            </div>
+            <div class="actions">
+              <button class="btn" data-toast="检索配置已保存">保存配置</button>
+              <button class="btn primary" data-modal-open="m-upload">上传文档</button>
+            </div>
+          </div>
+
+          <div class="tabs">
+            <button class="tab on" data-pane="kb1-docs">文档 <span class="cnt">412</span></button>
+            <button class="tab" data-pane="kb1-seg">分段</button>
+            <button class="tab" data-pane="kb1-search">检索测试</button>
+            <button class="tab" data-pane="kb1-conf">检索配置</button>
+          </div>
+
+          <div class="pane card flat" data-pane="kb1-docs" id="kb1-docs">
+            <table class="tbl">
+              <thead><tr><th>文档</th><th>类型</th><th>大小</th><th>分段 / 字数</th><th>状态</th><th>上传时间</th><th></th></tr></thead>
+              <tbody>
+                <tr>
+                  <td><div class="cell-main">产品白皮书 2026.pdf</div><div class="cell-sub">product/whitepaper-2026.pdf</div></td>
+                  <td>PDF</td><td>4.2 MB</td><td class="mono">186 段 · 32,410 字</td>
+                  <td><span class="chip ok"><span class="chip-text">已解析</span></span></td><td>2026-12-15 10:22</td>
+                  <td class="cell-actions"><button class="btn sm">预览</button><button class="btn sm">重新解析</button></td>
+                </tr>
+                <tr>
+                  <td><div class="cell-main">API 接口手册.docx</div><div class="cell-sub">product/api-manual.docx</div></td>
+                  <td>DOCX</td><td>1.8 MB</td><td class="mono">240 段 · 41,027 字</td>
+                  <td><span class="chip ok"><span class="chip-text">已解析</span></span></td><td>2026-12-15 10:20</td>
+                  <td class="cell-actions"><button class="btn sm">预览</button><button class="btn sm">重新解析</button></td>
+                </tr>
+                <tr>
+                  <td><div class="cell-main">定价说明.xlsx</div><div class="cell-sub">product/pricing.xlsx</div></td>
+                  <td>Excel</td><td>310 KB</td><td class="mono">36 段 · 2,104 字</td>
+                  <td><span class="chip warn"><span class="chip-text">解析失败</span></span></td><td>2026-12-14 16:41</td>
+                  <td class="cell-actions"><button class="btn sm">重试</button><button class="btn sm danger">删除</button></td>
+                </tr>
+                <tr>
+                  <td><div class="cell-main">FAQ 整理.md</div><div class="cell-sub">product/faq.md</div></td>
+                  <td>Markdown</td><td>86 KB</td><td class="mono">142 段 · 9,877 字</td>
+                  <td><span class="chip ok"><span class="chip-text">已解析</span></span></td><td>2026-12-13 09:02</td>
+                  <td class="cell-actions"><button class="btn sm">预览</button><button class="btn sm">重新解析</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="pane" data-pane="kb1-seg" hidden>
+            <div class="card">
+              <h3>分段浏览</h3>
+              <div class="stack">
+                <div class="seg">
+                  <div class="seg-head">
+                    <span class="tag mono">#0128</span> 产品白皮书 2026.pdf · 第 12 页 · <span class="mono">612 字</span>
+                    <span class="hits">命中 142 次</span>
+                  </div>
+                  <p>
+                    企业版支持最多 50 个并发 Agent、2,000 个知识库文档与 100 万段索引；
+                    超出限制时平台将自动降级为排队调度，并通知管理员扩容…
+                  </p>
+                </div>
+                <div class="seg">
+                  <div class="seg-head">
+                    <span class="tag mono">#0129</span> 产品白皮书 2026.pdf · 第 12 页 · <span class="mono">548 字</span>
+                    <span class="hits">命中 86 次</span>
+                  </div>
+                  <p>
+                    分段策略默认按 512 token 切分、64 token 重叠；针对表格与代码块使用独立
+                    解析器保留结构信息，避免跨页截断…
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pane" data-pane="kb1-search" hidden>
+            <div class="card">
+              <h3>检索测试</h3>
+              <div class="filterbar mb-14">
+                <input class="input grow" value="企业版支持多少个并发 Agent？">
+                <button class="btn primary" data-toast="检索完成：命中 5 段，平均相似度 0.83">开始检索</button>
+              </div>
+              <table class="tbl">
+                <thead><tr><th>#</th><th>来源</th><th>片段摘要</th><th>相似度</th></tr></thead>
+                <tbody>
+                  <tr><td class="mono">1</td><td class="mono">#0128 · 白皮书 p12</td><td>企业版支持最多 50 个并发 Agent、2,000 个知识库文档…</td><td class="mono t-brand">0.87</td></tr>
+                  <tr><td class="mono">2</td><td class="mono">#0031 · 定价说明</td><td>企业版并发上限 50，支持横向扩展至 120…</td><td class="mono t-brand">0.82</td></tr>
+                  <tr><td class="mono">3</td><td class="mono">#0455 · FAQ.md</td><td>Q：超出并发上限会怎样？A：自动排队并通知管理员…</td><td class="mono">0.78</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="pane" data-pane="kb1-conf" hidden>
+            <div class="card">
+              <h3>检索配置</h3>
+              <div class="grid c2 gap-x">
+                <div class="field"><label>嵌入模型</label>
+                  <select class="select"><option>qwen3-embedding</option><option>bge-large-zh（已下线）</option></select></div>
+                <div class="field"><label>分段策略</label>
+                  <select class="select"><option>固定 512 token · 重叠 64</option><option>按章节切分</option><option>智能语义切分</option></select></div>
+                <div class="field"><label>Top-K 召回</label><input class="input" value="8"></div>
+                <div class="field"><label>相似度阈值</label><input class="input" value="0.62"></div>
+              </div>
+              <form data-toast="检索配置已保存"><button class="btn primary" type="submit">保存配置</button></form>
+            </div>
+          </div>
+        </div>
+
+        <div class="pane" data-pane="kb2" hidden>
+          <div class="card empty">
+            <p>「售后政策库」正在解析 15/186 个文档，解析完成后将自动更新分段与向量索引。</p>
+            <button class="btn" data-back="klist">返回知识库列表</button>
+          </div>
+        </div>
+        <div class="pane" data-pane="kb3" hidden>
+          <div class="card empty">
+            <p>「内部技术规范」有 3 个文档解析失败（均为超大 Excel），建议拆表后重新上传。</p>
+            <button class="btn" data-back="klist">返回知识库列表</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- 新建知识库 -->
+  <div class="modal-veil" id="m-kb" hidden>
+    <div class="modal">
+      <header><h4>新建知识库</h4><button class="x" data-modal-close>×</button></header>
+      <div class="body">
+        <div class="field"><label>名称<span class="req">*</span></label><input class="input" placeholder="例如：退换货流程"></div>
+        <div class="field"><label>业务域</label>
+          <select class="select"><option>产品域</option><option>售后域</option><option>研发域</option><option>通用</option></select></div>
+        <div class="field"><label>嵌入模型</label>
+          <select class="select"><option>qwen3-embedding</option><option>deepseek-embed</option></select></div>
+      </div>
+      <footer>
+        <button class="btn ghost" data-modal-close>取消</button>
+        <form data-toast="知识库已创建，可开始上传文档"><button class="btn primary" type="submit">创建</button></form>
+      </footer>
+    </div>
+  </div>
+
+  <!-- 上传文档 -->
+  <div class="modal-veil" id="m-upload" hidden>
+    <div class="modal">
+      <header><h4>上传文档到「产品手册」</h4><button class="x" data-modal-close>×</button></header>
+      <div class="body">
+        <div class="field">
+          <div class="dropzone" data-toast-click="选择文件后开始上传（原型演示）">
+            <svg class="ic lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 20h16"/></svg>
+            <p>点击选择或拖拽文件到此处</p>
+            <p class="dz-note">支持 PDF / DOCX / XLSX / Markdown，单文件 ≤ 50 MB</p>
+          </div>
+        </div>
+        <div class="field"><label>文件解析后是否自动分段并建立向量索引</label>
+          <select class="select"><option>是（默认）</option><option>否，仅存储原文</option></select></div>
+      </div>
+      <footer>
+        <button class="btn ghost" data-modal-close>取消</button>
+        <button class="btn primary" data-toast="2 个文档已加入解析队列">开始上传</button>
+      </footer>
+    </div>
+  </div>
+
+  <script src="js/chenguang.js"></script>
+</body>
+</html>

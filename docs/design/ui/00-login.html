@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>登录 · 辰光 Agent 平台</title>
+  <link rel="stylesheet" href="css/chenguang.css">
+</head>
+<body class="login-page">
+  <div class="login">
+    <div class="panel-brand">
+      <div class="brand">
+        <span class="logo">辰</span>
+        <span class="name on-dark">辰光 Agent<small>ENTERPRISE CONSOLE</small></span>
+      </div>
+      <h2 class="big">让每一个企业智能体<br>可管、可查、可回溯</h2>
+      <p class="lede">辰光 Agent 平台提供 Agent 全生命周期管理、知识库（RAG）、Prompt 工程、模型与工具编排、对话日志分析等能力，并以 RBAC 权限体系收口每一次操作。</p>
+      <div class="stats">
+        <div><b>12</b><span>运行中 Agent</span></div>
+        <div><b>9,431</b><span>本周调用次数</span></div>
+        <div><b>99.2%</b><span>近 7 日成功率</span></div>
+      </div>
+    </div>
+
+    <div class="panel-form">
+      <form data-toast="登录成功，正在进入控制台…">
+        <h3>登录控制台</h3>
+        <p class="lead">请使用企业账号登录，登录即代表同意平台使用条款。</p>
+
+        <div class="field">
+          <label for="u">账号</label>
+          <input class="input" id="u" value="admin" autocomplete="username">
+        </div>
+        <div class="field">
+          <label for="p">密码</label>
+          <input class="input" id="p" type="password" value="······" autocomplete="current-password">
+        </div>
+        <div class="field">
+          <label>图形验证码</label>
+          <div class="cap-row">
+            <input class="input" placeholder="4 位验证码">
+            <div class="cap-img" title="点击刷新">7K2M</div>
+          </div>
+        </div>
+
+        <label class="agree"><input type="checkbox" checked> 记住 30 分钟内登录状态</label>
+        <button class="btn primary" type="submit">登 录</button>
+
+        <div class="demo">
+          演示账号　<b>admin / 123456</b>（超级管理员，全量权限）<br>
+          演示账号　<b>operator / 123456</b>（只读角色，8 条查看权限）
+        </div>
+      </form>
+    </div>
+  </div>
+  <script src="js/chenguang.js"></script>
+  <script src="js/pages/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>仪表盘 · 辰光 Agent 平台</title>
+  <link rel="stylesheet" href="css/chenguang.css">
+</head>
+<body data-page="dashboard" data-crumb="概览|仪表盘">
+  <div class="app">
+    <aside id="sidebar-slot"></aside>
+    <div class="main">
+      <header id="topbar-slot"></header>
+      <div class="content">
+        <div class="page-head">
+          <div>
+            <h1>仪表盘</h1>
+            <p class="sub">平台运行总览 · 数据更新于 2026-12-18 09:42</p>
+          </div>
+          <div class="actions">
+            <button class="btn" data-go-to="08-analytics.html">查看统计分析</button>
+            <button class="btn primary" data-modal-open="m-export">导出报表</button>
+          </div>
+        </div>
+
+        <div class="grid c4">
+          <div class="card kpi accent">
+            <div class="label">运行中 Agent</div>
+            <div class="value">12 <small>/ 24 个</small></div>
+            <div class="delta">近 7 日调用 <span class="up">9,431</span> 次，环比 +12.4%</div>
+          </div>
+          <div class="card kpi">
+            <div class="label">模型调用 · 今日</div>
+            <div class="value">3,214</div>
+            <div class="delta">平均首字延迟 <b>486 ms</b>，成功率 99.2%</div>
+          </div>
+          <div class="card kpi">
+            <div class="label">知识文档</div>
+            <div class="value">1,862 <small>/ 46,720 段</small></div>
+            <div class="delta">3 个文档解析失败待重试</div>
+          </div>
+          <div class="card kpi">
+            <div class="label">活跃工具</div>
+            <div class="value">18 <small>/ 26 个</small></div>
+            <div class="delta">HTTP API 平均耗时 <b>212 ms</b></div>
+          </div>
+        </div>
+
+        <div class="grid c2 mt-16">
+          <div class="card">
+            <h3>调用量趋势（近 7 日）<a class="more" href="08-analytics.html">进入统计 ›</a></h3>
+            <div class="chart" id="chart-trend"></div>
+            <div class="legend">
+              <span><i class="sw"></i>成功调用</span>
+              <span><i class="sw flight"></i>失败调用</span>
+              <span><i class="sw token"></i>Token 消耗（千）</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>各模块资源占比<a class="more" href="08-analytics.html">进入统计 ›</a></h3>
+            <div class="grid c2 tight" id="chart-share"></div>
+          </div>
+        </div>
+
+        <div class="grid c3 mt-16">
+          <div class="card">
+            <h3>调用量 Top 5 Agent<a class="more" href="02-agents.html">全部 ›</a></h3>
+            <table class="tbl">
+              <tbody>
+                <tr data-go-to="02-agents.html">
+                  <td class="cell-main">客服问答助手</td>
+                  <td class="cell-sub">v2.3 · 运行中</td>
+                  <td class="t-right"><b>4,207</b></td>
+                </tr>
+                <tr data-go-to="02-agents.html">
+                  <td class="cell-main">合同摘要 Agent</td>
+                  <td class="cell-sub">v1.5 · 运行中</td>
+                  <td class="t-right"><b>1,892</b></td>
+                </tr>
+                <tr data-go-to="02-agents.html">
+                  <td class="cell-main">研发代码评审</td>
+                  <td class="cell-sub">v1.1 · 已停止</td>
+                  <td class="t-right"><b>1,204</b></td>
+                </tr>
+                <tr data-go-to="02-agents.html">
+                  <td class="cell-main">报表解读助手</td>
+                  <td class="cell-sub">v0.9 · 草稿</td>
+                  <td class="t-right"><b>986</b></td>
+                </tr>
+                <tr data-go-to="02-agents.html">
+                  <td class="cell-main">工单分派机器人</td>
+                  <td class="cell-sub">v1.0 · 运行中</td>
+                  <td class="t-right"><b>632</b></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="card">
+            <h3>待办事项</h3>
+            <div class="stack">
+              <div class="notice" data-go-to="05-knowledge.html">
+                知识库「产品手册」有 3 个文档解析失败，点击前往重试。
+              </div>
+              <div class="notice neutral" data-go-to="03-models.html">
+                模型 <b>glm-4-flash</b> 供应商连接超时率上升，建议检查 API 配额。
+              </div>
+              <div class="notice neutral" data-go-to="06-tools.html">
+                工具「工单系统 API」连续 2 次测试失败，状态已置为停用。
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>平台版本与组件</h3>
+            <table class="tbl">
+              <tbody>
+                <tr><td>平台版本</td><td class="cell-actions"><span class="tag brand">v4.2.0</span></td></tr>
+                <tr><td>后端运行时</td><td class="cell-actions mono">Python 3.13 · FastAPI</td></tr>
+                <tr><td>数据库</td><td class="cell-actions"><span class="chip ok"><span class="chip-text">SQLite · 正常</span></span></td></tr>
+                <tr><td>缓存</td><td class="cell-actions"><span class="chip ok"><span class="chip-text">Redis · 正常</span></span></td></tr>
+                <tr><td>文件存储 MinIO</td><td class="cell-actions"><span class="chip warn"><span class="chip-text">磁盘 78%</span></span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 导出报表弹窗 -->
+  <div class="modal-veil" id="m-export" hidden>
+    <div class="modal">
+      <header><h4>导出运行报表</h4><button class="x" data-modal-close>×</button></header>
+      <div class="body">
+        <div class="field">
+          <label>统计区间</label>
+          <select class="select">
+            <option>近 7 日</option><option>近 30 日</option><option>本季度</option><option>自定义</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>导出内容（可多选）</label>
+          <div class="chip-row">
+            <button class="fchip on" type="button">Agent 调用量</button>
+            <button class="fchip on" type="button">Token 消耗</button>
+            <button class="fchip" type="button">知识库检索命中</button>
+            <button class="fchip" type="button">工具调用耗时</button>
+          </div>
+        </div>
+        <div class="field">
+          <label>文件格式</label>
+          <select class="select"><option>CSV</option><option>Excel（.xlsx）</option></select>
+        </div>
+      </div>
+      <footer>
+        <button class="btn ghost" data-modal-close>取消</button>
+        <form data-toast="报表已生成，开始下载"><button class="btn primary" type="submit">导出</button></form>
+      </footer>
+    </div>
+  </div>
+
+  <script src="js/chenguang.js"></script>
+  <script src="js/pages/dashboard.js"></script>
+</body>
+</html>

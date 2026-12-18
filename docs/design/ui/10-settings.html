@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>参数配置 · 辰光 Agent 平台</title>
+  <link rel="stylesheet" href="css/chenguang.css">
+</head>
+<body data-page="settings" data-crumb="系统|参数配置">
+  <div class="app">
+    <aside id="sidebar-slot"></aside>
+    <div class="main">
+      <header id="topbar-slot"></header>
+      <div class="content">
+        <div class="page-head">
+          <div>
+            <h1>参数配置</h1>
+            <p class="sub">平台运行参数、默认策略与安全设置 · 修改即时生效于新建任务</p>
+          </div>
+          <div class="actions">
+            <button class="btn" data-toast="已还原为系统默认值">恢复默认</button>
+            <button class="btn primary" data-toast="参数已保存，将在下次调度生效">保存配置</button>
+          </div>
+        </div>
+
+        <div class="notice mb-16">
+          提示：默认嵌入模型与默认模型仅影响**新建**的 Agent 与知识库，已发布资源沿用各自绑定配置。
+        </div>
+
+        <div class="grid c2">
+          <div class="card stack">
+            <h3>运行时默认参数</h3>
+            <div class="field">
+              <label>默认对话模型</label>
+              <select class="select">
+                <option>deepseek-v3（DeepSeek）</option>
+                <option>claude-sonnet-5.5（Anthropic）</option>
+                <option>qwen3-max（通义）</option>
+              </select>
+              <div class="hint">未指定模型的新 Agent 将使用此配置。</div>
+            </div>
+            <div class="field">
+              <label>默认嵌入模型</label>
+              <select class="select">
+                <option>qwen3-embedding</option>
+                <option>deepseek-embed</option>
+              </select>
+            </div>
+            <div class="grid c2">
+              <div class="field"><label>默认 Temperature</label><input class="input" value="0.3"></div>
+              <div class="field"><label>默认最大 tokens</label><input class="input" value="2048"></div>
+            </div>
+            <div class="field">
+              <label>Agent 并发上限</label>
+              <input class="input" value="50">
+              <div class="hint">企业版许可上限 120，超出将自动排队。</div>
+            </div>
+          </div>
+
+          <div class="card stack">
+            <h3>知识库默认策略</h3>
+            <div class="grid c2">
+              <div class="field"><label>分段大小（token）</label><input class="input" value="512"></div>
+              <div class="field"><label>重叠（token）</label><input class="input" value="64"></div>
+            </div>
+            <div class="field"><label>默认检索策略</label>
+              <select class="select">
+                <option>向量 + 关键词混合</option>
+                <option>纯向量召回</option>
+                <option>纯关键词</option>
+              </select>
+            </div>
+            <div class="field"><label>默认 Top-K</label><input class="input" value="8"></div>
+            <div class="field"><label>相似度阈值</label><input class="input" value="0.62"></div>
+            <div class="field"><label>单文档大小上限（MB）</label><input class="input" value="50"></div>
+          </div>
+
+          <div class="card stack">
+            <h3>安全与令牌</h3>
+            <div class="grid c2">
+              <div class="field"><label>JWT 有效期（分钟）</label><input class="input" value="30"></div>
+              <div class="field"><label>图形验证码缓存（分钟）</label><input class="input" value="5"></div>
+            </div>
+            <div class="field">
+              <label>登录失败锁定策略</label>
+              <select class="select">
+                <option>5 次失败锁定 15 分钟</option>
+                <option>10 次失败锁定 30 分钟</option>
+                <option>不锁定（仅告警）</option>
+              </select>
+            </div>
+            <label class="check-line">
+              <input type="checkbox" checked>
+              新用户首次登录强制修改初始密码
+            </label>
+          </div>
+
+          <div class="card stack">
+            <h3>基础设施</h3>
+            <table class="tbl plain">
+              <tbody>
+                <tr><td>数据库</td><td class="mono">SQLite（本地） / MySQL（生产）</td><td class="cell-actions"><span class="chip ok"><span class="chip-text">正常</span></span></td></tr>
+                <tr><td>缓存</td><td class="mono">fakeredis（本地） / Redis（生产）</td><td class="cell-actions"><span class="chip ok"><span class="chip-text">正常</span></span></td></tr>
+                <tr><td>对象存储</td><td class="mono">MinIO · minio.chenguang.local:9000</td><td class="cell-actions"><span class="chip warn"><span class="chip-text">磁盘 78%</span></span></td></tr>
+                <tr><td>日志级别</td><td><span class="mono">INFO</span></td><td class="cell-actions"><button class="btn sm">调整</button></td></tr>
+              </tbody>
+            </table>
+            <div class="hint">生产环境通过 <span class="mono">docker compose -f docker/docker-compose.yaml up -d</span> 启动真实基础设施。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/chenguang.js"></script>
+</body>
+</html>

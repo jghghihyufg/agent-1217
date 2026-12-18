@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>会话记录 · 辰光 Agent 平台</title>
+  <link rel="stylesheet" href="css/chenguang.css">
+</head>
+<body data-page="conversations" data-crumb="运行|会话记录">
+  <div class="app">
+    <aside id="sidebar-slot"></aside>
+    <div class="main">
+      <header id="topbar-slot"></header>
+      <div class="content" data-pane-scope="conv">
+
+        <div class="pane" data-pane="c1" id="c1">
+          <div class="page-head">
+            <div>
+              <h1>会话记录</h1>
+              <p class="sub">全平台对话日志检索与回放（后端模块规划中，当前为演示数据）</p>
+            </div>
+            <div class="actions"><button class="btn" data-toast-click="会话日志已导出为 CSV">导出日志</button></div>
+          </div>
+
+          <div class="grid conv">
+            <div class="card flat">
+              <div class="field search-inline">
+                <input class="input" placeholder="搜索会话 / 用户 / Agent…">
+              </div>
+              <div class="conv-list">
+                <div class="conv-item on" data-open="chat1">
+                  <b>客服咨询：退款流程咨询</b>
+                  <div class="conv-sub">客服问答助手 · 用户 U-2031 · 09:41 · 14 轮</div>
+                </div>
+                <div class="conv-item" data-open="chat2">
+                  <b>合同摘要：年度框架协议</b>
+                  <div class="conv-sub">合同摘要 Agent · 用户 L-0117 · 09:28 · 3 轮</div>
+                </div>
+                <div class="conv-item" data-open="chat3">
+                  <b>工单分派：机房告警处理</b>
+                  <div class="conv-sub">工单分派机器人 · 系统触发 · 09:12 · 6 轮</div>
+                </div>
+                <div class="conv-item" data-open="chat1">
+                  <b>客服咨询：订单状态异常</b>
+                  <div class="conv-sub">客服问答助手 · 用户 U-1888 · 08:57 · 9 轮</div>
+                </div>
+                <div class="conv-item" data-open="chat2">
+                  <b>报表解读：Q4 营收看板</b>
+                  <div class="conv-sub">报表解读助手 · 用户 P-0024 · 08:30 · 4 轮</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="pane card conv-chat" id="chat1">
+              <h3>客服咨询：退款流程咨询 <span class="chip ok h1-tag xs"><span class="chip-text">已完成</span></span></h3>
+              <div class="stack col">
+                <div class="bubble user"><div class="who">U-2031 · 09:41</div>我上周买的设备有问题，想退款，怎么操作？</div>
+                <div class="bubble bot"><div class="who">客服问答助手 · 引用 faq_context[2]</div>您的订单 #SO-88231 仍在 7 日无理由退货窗口内。您可以直接在「订单中心」申请退货退款，物流上门取件后 1–2 个工作日原路退回。</div>
+                <div class="bubble user"><div class="who">U-2031 · 09:42</div>需要寄回吗？运费谁承担？</div>
+                <div class="bubble bot"><div class="who">客服问答助手 · 引用 policy_ref: RET-12</div>质量问题由平台承担运费；非质量问题买家承担首重运费。您的订单已备注质量问题，运费由平台支付。</div>
+                <div class="bubble user"><div class="who">U-2031 · 09:44</div>好的，谢谢。</div>
+                <div class="bubble bot"><div class="who">客服问答助手</div>已为您创建退货单 #RT-5562，预计 24 小时内快递员与您联系。还有其他可以帮您的吗？</div>
+              </div>
+              <div class="grid c3 mt-18">
+                <div class="kpi sm"><div class="label">轮次</div><div class="value">14</div></div>
+                <div class="kpi sm"><div class="label">Token 消耗</div><div class="value">8,240</div></div>
+                <div class="kpi sm"><div class="label">平均响应</div><div class="value">1.8 s</div></div>
+              </div>
+            </div>
+            <div class="pane card conv-chat" id="chat2" hidden>
+              <h3>合同摘要：年度框架协议</h3>
+              <div class="stack col">
+                <div class="bubble user"><div class="who">L-0117 · 09:28</div>请对《年度框架协议》做要点提取并标注风险条款。</div>
+                <div class="bubble bot"><div class="who">合同摘要 Agent · 已解析 32 页</div>
+                  共提取 9 项要点，标注 2 处风险：<br>
+                  ① 第 7.3 条单方调价权（年度幅度不设上限）建议谈判封顶；<br>
+                  ② 第 12.1 条违约金比例 30% 高于行业惯例 15%。<br>
+                  完整摘要已生成 PDF，可下载或复制。
+                </div>
+              </div>
+            </div>
+            <div class="pane card conv-chat" id="chat3" hidden>
+              <h3>工单分派：机房告警处理</h3>
+              <div class="stack col">
+                <div class="bubble user"><div class="who">系统触发 · 09:12</div>告警：GPU 节点 03 温度 89°C，持续 5 分钟。</div>
+                <div class="bubble bot"><div class="who">工单分派机器人</div>已创建工单 #IT-20441，按 SLA 规则分派给「基础设施组 · 王强（值班）」，预计 15 分钟内响应。已同步通知渠道：企业 IM + 电话。</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="js/chenguang.js"></script>
+</body>
+</html>

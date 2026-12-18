@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>统计分析 · 辰光 Agent 平台</title>
+  <link rel="stylesheet" href="css/chenguang.css">
+</head>
+<body data-page="analytics" data-crumb="运行|统计分析">
+  <div class="app">
+    <aside id="sidebar-slot"></aside>
+    <div class="main">
+      <header id="topbar-slot"></header>
+      <div class="content">
+        <div class="page-head">
+          <div>
+            <h1>统计分析</h1>
+            <p class="sub">调用量、Token 消耗、成本与知识检索命中（后端模块规划中，当前为演示数据）</p>
+          </div>
+          <div class="actions">
+            <div class="chip-row mr-8">
+              <button class="fchip">今日</button>
+              <button class="fchip on">近 7 日</button>
+              <button class="fchip">近 30 日</button>
+              <button class="fchip">自定义</button>
+            </div>
+            <button class="btn" data-toast="报表已生成，开始下载">导出</button>
+          </div>
+        </div>
+
+        <div class="grid c4">
+          <div class="card kpi"><div class="label">总调用量</div><div class="value">9,431</div><div class="delta"><span class="up">+12.4%</span> 环比上周</div></div>
+          <div class="card kpi"><div class="label">Token 消耗</div><div class="value">61.8<small> 万</small></div><div class="delta">输入 47.2 万 · 输出 14.6 万</div></div>
+          <div class="card kpi"><div class="label">估算成本</div><div class="value">¥ 3,412</div><div class="delta"><span class="down">+8.1%</span> 主要因多模态调用增加</div></div>
+          <div class="card kpi"><div class="label">检索命中率</div><div class="value">86.4%</div><div class="delta">相似度阈值 0.62 以上</div></div>
+        </div>
+
+        <div class="grid c2 mt-16">
+          <div class="card">
+            <h3>调用量与 Token 消耗趋势 <span class="more">近 7 日 · 按天</span></h3>
+            <div id="chart-daily"></div>
+            <div class="legend">
+              <span><i class="sw"></i>调用量</span>
+              <span><i class="sw token"></i>Token（千）</span>
+            </div>
+          </div>
+          <div class="card">
+            <h3>模型调用分布 <span class="more">按 Token 占比</span></h3>
+            <div id="chart-models"></div>
+            <div class="legend" id="legend-models"></div>
+          </div>
+        </div>
+
+        <div class="grid c2 mt-16">
+          <div class="card">
+            <h3>Agent 调用排行（近 7 日）<a class="more" href="02-agents.html">Agent 管理 ›</a></h3>
+            <table class="tbl plain">
+              <thead><tr><th>Agent</th><th>调用量</th><th>Token（万）</th><th>成本（¥）</th><th></th></tr></thead>
+              <tbody>
+                <tr><td class="cell-main">客服问答助手</td><td>4,207</td><td>28.4</td><td>1,508</td><td class="cell-actions"><button class="btn sm">明细</button></td></tr>
+                <tr><td class="cell-main">合同摘要 Agent</td><td>1,892</td><td>16.2</td><td>934</td><td class="cell-actions"><button class="btn sm">明细</button></td></tr>
+                <tr><td class="cell-main">研发代码评审</td><td>1,204</td><td>9.6</td><td>522</td><td class="cell-actions"><button class="btn sm">明细</button></td></tr>
+                <tr><td class="cell-main">报表解读助手</td><td>986</td><td>4.8</td><td>296</td><td class="cell-actions"><button class="btn sm">明细</button></td></tr>
+                <tr><td class="cell-main">工单分派机器人</td><td>632</td><td>2.4</td><td>152</td><td class="cell-actions"><button class="btn sm">明细</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="card">
+            <h3>知识检索 Top 片段 <a class="more" href="05-knowledge.html">知识库 ›</a></h3>
+            <table class="tbl plain">
+              <thead><tr><th>片段</th><th>来源知识库</th><th>命中</th><th>平均相似度</th></tr></thead>
+              <tbody>
+                <tr><td class="mono">#0128</td><td>产品手册</td><td><b>142</b></td><td class="mono">0.87</td></tr>
+                <tr><td class="mono">#0031</td><td>定价说明</td><td><b>118</b></td><td class="mono">0.84</td></tr>
+                <tr><td class="mono">#0455</td><td>FAQ 整理</td><td><b>96</b></td><td class="mono">0.81</td></tr>
+                <tr><td class="mono">#2107</td><td>售后政策库</td><td><b>74</b></td><td class="mono">0.79</td></tr>
+                <tr><td class="mono">#0012</td><td>内部技术规范</td><td><b>51</b></td><td class="mono">0.75</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/chenguang.js"></script>
+  <script src="js/pages/analytics.js"></script>
+</body>
+</html>

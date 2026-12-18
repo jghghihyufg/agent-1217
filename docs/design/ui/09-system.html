@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>系统管理 · 辰光 Agent 平台</title>
+  <link rel="stylesheet" href="css/chenguang.css">
+</head>
+<body data-page="system" data-crumb="系统|系统管理">
+  <div class="app">
+    <aside id="sidebar-slot"></aside>
+    <div class="main">
+      <header id="topbar-slot"></header>
+      <div class="content" data-pane-scope="sys">
+
+        <div class="page-head">
+          <div>
+            <h1>系统管理</h1>
+            <p class="sub">用户、角色与权限（RBAC）· 当前用户 admin 持有全部 19 条权限</p>
+          </div>
+          <div class="actions"><button class="btn primary" data-modal-open="m-user">新增用户</button></div>
+        </div>
+
+        <div class="tabs">
+          <button class="tab on" data-pane="s-users">用户 <span class="cnt">5</span></button>
+          <button class="tab" data-pane="s-roles">角色 <span class="cnt">2</span></button>
+          <button class="tab" data-pane="s-perms">权限码 <span class="cnt">19</span></button>
+          <button class="tab" data-pane="s-audit">审计日志 <span class="cnt">即将上线</span></button>
+        </div>
+
+        <!-- 用户 -->
+        <div class="pane" data-pane="s-users" id="s-users">
+          <div class="card flat">
+            <div class="filterbar pad">
+              <input class="input search-sm" placeholder="搜索用户名 / 邮箱…">
+              <div class="chip-row">
+                <button class="fchip on">全部 · 5</button>
+                <button class="fchip">启用 · 4</button>
+                <button class="fchip">停用 · 1</button>
+              </div>
+            </div>
+            <table class="tbl">
+              <thead><tr><th>用户</th><th>角色</th><th>权限数</th><th>最近登录</th><th>状态</th><th></th></tr></thead>
+              <tbody>
+                <tr>
+                  <td><div class="cell-main">admin <span class="tag brand">超级管理员</span></div><div class="cell-sub mono">admin@chenguang.ai</div></td>
+                  <td><span class="tag">admin</span></td><td>19（超管直通）</td><td>2026-12-18 09:40</td>
+                  <td><span class="chip ok"><span class="chip-text">启用</span></span></td>
+                  <td class="cell-actions"><button class="btn sm">分配角色</button><button class="btn sm">重置密码</button></td>
+                </tr>
+                <tr>
+                  <td><div class="cell-main">张明</div><div class="cell-sub mono">zhangming@corp.cn</div></td>
+                  <td><span class="tag">admin</span></td><td>19</td><td>2026-12-17 18:22</td>
+                  <td><span class="chip ok"><span class="chip-text">启用</span></span></td>
+                  <td class="cell-actions"><button class="btn sm">分配角色</button><button class="btn sm danger">停用</button></td>
+                </tr>
+                <tr>
+                  <td><div class="cell-main">李婷</div><div class="cell-sub mono">liting@corp.cn</div></td>
+                  <td><span class="tag">operator</span></td><td>8（只读）</td><td>2026-12-16 11:05</td>
+                  <td><span class="chip ok"><span class="chip-text">启用</span></span></td>
+                  <td class="cell-actions"><button class="btn sm">分配角色</button><button class="btn sm danger">停用</button></td>
+                </tr>
+                <tr>
+                  <td><div class="cell-main">operator（演示）</div><div class="cell-sub mono">operator@chenguang.ai</div></td>
+                  <td><span class="tag">operator</span></td><td>8（只读）</td><td>2026-12-15 09:12</td>
+                  <td><span class="chip ok"><span class="chip-text">启用</span></span></td>
+                  <td class="cell-actions"><button class="btn sm">分配角色</button><button class="btn sm danger">停用</button></td>
+                </tr>
+                <tr>
+                  <td><div class="cell-main">王强</div><div class="cell-sub mono">wangqiang@corp.cn</div></td>
+                  <td><span class="tag">operator</span></td><td>8（只读）</td><td>2026-11-30 14:40</td>
+                  <td><span class="chip idle"><span class="chip-text">停用</span></span></td>
+                  <td class="cell-actions"><button class="btn sm">启用</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 角色 -->
+        <div class="pane" data-pane="s-roles" hidden>
+          <div class="card flat">
+            <table class="tbl">
+              <thead><tr><th>角色</th><th>编码</th><th>说明</th><th>权限数</th><th>成员数</th><th></th></tr></thead>
+              <tbody>
+                <tr>
+                  <td class="cell-main">管理员</td><td class="mono">admin</td><td>平台全部资源的管理权（含 role:* / permission:*）</td>
+                  <td><span class="tag brand">19</span></td><td>2</td>
+                  <td class="cell-actions"><button class="btn sm" data-modal-open="m-role">分配权限</button><button class="btn sm danger">删除</button></td>
+                </tr>
+                <tr>
+                  <td class="cell-main">运营员（只读）</td><td class="mono">operator</td><td>全平台查看权，任何写操作返回 403</td>
+                  <td><span class="tag brand">8</span></td><td>3</td>
+                  <td class="cell-actions"><button class="btn sm" data-modal-open="m-role">分配权限</button><button class="btn sm danger">删除</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="notice mt-16">
+            <b>角色授权基线（init_data）：</b>admin 持有全部 19 条权限码；operator 持有 8 条只读查看权限；
+            role:* 与 permission:* 仅 admin 角色可持有。
+          </div>
+        </div>
+
+        <!-- 权限码 -->
+        <div class="pane" data-pane="s-perms" hidden>
+          <div class="card flat">
+            <div class="filterbar pad">
+              <input class="input search-sm" placeholder="搜索权限码 / 名称…">
+              <div class="chip-row">
+                <button class="fchip on">全部 · 19</button>
+                <button class="fchip">查看（list）· 8</button>
+                <button class="fchip">写操作（*）· 7</button>
+                <button class="fchip">细粒度 · 4</button>
+              </div>
+            </div>
+            <table class="tbl">
+              <thead><tr><th>权限码</th><th>名称</th><th>模块</th><th>类型</th><th>已授角色</th><th></th></tr></thead>
+              <tbody>
+                <tr><td class="mono">user:list</td><td>查看用户</td><td><span class="tag">user</span></td><td><span class="tag brand">查看</span></td><td><span class="tag">admin</span> <span class="tag">operator</span></td><td class="cell-actions"><button class="btn sm">编辑</button></td></tr>
+                <tr><td class="mono">user:create</td><td>创建用户</td><td><span class="tag">user</span></td><td><span class="tag">写</span></td><td><span class="tag">admin</span></td><td class="cell-actions"><button class="btn sm">编辑</button></td></tr>
+                <tr><td class="mono">user:update</td><td>编辑用户</td><td><span class="tag">user</span></td><td><span class="tag">写</span></td><td><span class="tag">admin</span></td><td class="cell-actions"><button class="btn sm">编辑</button></td></tr>
+                <tr><td class="mono">user:delete</td><td>删除用户</td><td><span class="tag">user</span></td><td><span class="tag">写</span></td><td><span class="tag">admin</span></td><td class="cell-actions"><button class="btn sm">编辑</button></td></tr>
+                <tr><td class="mono">role:assign</td><td>分配用户角色</td><td><span class="tag">role</span></td><td><span class="tag">写</span></td><td><span class="tag">admin</span></td><td class="cell-actions"><button class="btn sm">编辑</button></td></tr>
+                <tr><td class="mono">role:*</td><td>角色管理（写）</td><td><span class="tag">role</span></td><td><span class="tag">写</span></td><td><span class="tag">admin</span></td><td class="cell-actions"><button class="btn sm">编辑</button></td></tr>
+                <tr><td class="mono">permission:*</td><td>权限管理（写）</td><td><span class="tag">permission</span></td><td><span class="tag">写</span></td><td><span class="tag">admin</span></td><td class="cell-actions"><button class="btn sm">编辑</button></td></tr>
+                <tr><td class="mono">agent:*</td><td>Agent 管理（写）</td><td><span class="tag">agent</span></td><td><span class="tag">写</span></td><td><span class="tag">admin</span></td><td class="cell-actions"><button class="btn sm">编辑</button></td></tr>
+                <tr><td class="mono">agent:list</td><td>查看 Agent</td><td><span class="tag">agent</span></td><td><span class="tag brand">查看</span></td><td><span class="tag">admin</span> <span class="tag">operator</span></td><td class="cell-actions"><button class="btn sm">编辑</button></td></tr>
+                <tr><td class="mono">model:*</td><td>模型管理（写，含供应商）</td><td><span class="tag">model</span></td><td><span class="tag">写</span></td><td><span class="tag">admin</span></td><td class="cell-actions"><button class="btn sm">编辑</button></td></tr>
+                <tr><td class="mono">prompt:*</td><td>Prompt 管理（写）</td><td><span class="tag">prompt</span></td><td><span class="tag">写</span></td><td><span class="tag">admin</span></td><td class="cell-actions"><button class="btn sm">编辑</button></td></tr>
+                <tr><td class="mono">knowledge:*</td><td>知识库管理（写）</td><td><span class="tag">knowledge</span></td><td><span class="tag">写</span></td><td><span class="tag">admin</span></td><td class="cell-actions"><button class="btn sm">编辑</button></td></tr>
+                <tr><td class="mono">tool:*</td><td>工具管理（写）</td><td><span class="tag">tool</span></td><td><span class="tag">写</span></td><td><span class="tag">admin</span></td><td class="cell-actions"><button class="btn sm">编辑</button></td></tr>
+              </tbody>
+            </table>
+            <div class="pager"><span class="info">共 19 条权限码 · 预留 conversation:list / analytics:list 待后端落地</span></div>
+          </div>
+        </div>
+
+        <!-- 审计（占位） -->
+        <div class="pane" data-pane="s-audit" hidden>
+          <div class="card empty">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+            <p>审计日志、API 密钥、告警规则、系统配置四个模块随平台下版本后端落地后开放，当前为占位。</p>
+            <a class="btn primary" href="10-settings.html">前往参数配置</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- 新增用户 -->
+  <div class="modal-veil" id="m-user" hidden>
+    <div class="modal">
+      <header><h4>新增用户</h4><button class="x" data-modal-close>×</button></header>
+      <div class="body">
+        <div class="field"><label>用户名<span class="req">*</span></label><input class="input" value="chenjie"></div>
+        <div class="field"><label>邮箱<span class="req">*</span></label><input class="input" value="chenjie@corp.cn"></div>
+        <div class="field"><label>初始密码</label><input class="input" type="password" value="••••••"><div class="hint">用户首次登录须强制修改</div></div>
+        <div class="field"><label>角色<span class="req">*</span></label>
+          <select class="select"><option>operator（运营员 · 只读）</option><option>admin（管理员）</option></select></div>
+      </div>
+      <footer>
+        <button class="btn ghost" data-modal-close>取消</button>
+        <form data-toast="用户已创建，角色权限即时生效"><button class="btn primary" type="submit">创建</button></form>
+      </footer>
+    </div>
+  </div>
+
+  <!-- 角色分配权限 -->
+  <div class="modal-veil" id="m-role" hidden>
+    <div class="modal lg">
+      <header><h4>为角色「admin」分配权限</h4><button class="x" data-modal-close>×</button></header>
+      <div class="body">
+        <p class="desc mute">勾选后保存即时生效。写权限建议使用通配码（module:*），查看权限使用 list 码。</p>
+        <div class="grid c2 gap-x-lg">
+          <div class="field"><label>用户模块</label>
+            <div class="check-list">
+              <label><input type="checkbox" checked>user:list（查看）</label>
+              <label><input type="checkbox" checked>user:create</label>
+              <label><input type="checkbox" checked>user:update</label>
+              <label><input type="checkbox" checked>user:delete</label>
+              <label><input type="checkbox" checked>role:assign</label>
+            </div>
+          </div>
+          <div class="field"><label>业务模块</label>
+            <div class="check-list">
+              <label><input type="checkbox" checked>agent:list / agent:*</label>
+              <label><input type="checkbox" checked>model:list / model:*</label>
+              <label><input type="checkbox" checked>prompt:list / prompt:*</label>
+              <label><input type="checkbox" checked>knowledge:list / knowledge:*</label>
+              <label><input type="checkbox" checked>tool:list / tool:*</label>
+              <label><input type="checkbox" checked>role:*</label>
+              <label><input type="checkbox" checked>permission:*</label>
+            </div>
+          </div>
+        </div>
+      </div>
+      <footer>
+        <button class="btn ghost" data-modal-close>取消</button>
+        <button class="btn" data-toast="已还原为基线授权">恢复基线</button>
+        <form data-toast="角色授权已保存，19 条权限已生效"><button class="btn primary" type="submit">保存</button></form>
+      </footer>
+    </div>
+  </div>
+
+  <script src="js/chenguang.js"></script>
+</body>
+</html>
