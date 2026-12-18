@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>概念模型 — Agent / 知识库 RAG 域</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--paper:#f4f7fb;--ink:#1a2744;--muted:#3d4f72;--soft:#4a6285;--accent:#1b4f9c;--rule:rgba(26,39,68,0.12)}
+body{font-family:'Geist','Microsoft YaHei','PingFang SC','Noto Sans SC',system-ui,sans-serif;background:var(--paper);color:var(--ink);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:1.2rem}
+.frame{max-width:1280px;width:100%}
+.diagram-container{width:100%;overflow-x:auto}
+.eyebrow{font-family:'Geist Mono',ui-monospace,'Consolas',monospace;font-size:0.66rem;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);margin-bottom:0.4rem}
+h1{font-family:'Instrument Serif','Noto Serif SC','Microsoft YaHei',serif;font-size:1.5rem;font-weight:400;letter-spacing:-0.01em;line-height:1.15;color:var(--ink);margin-bottom:1rem}
+svg{width:100%;min-width:1280px;display:block}
+@media print{.diagram-container{overflow-x:visible}svg{min-width:0}}
+.n{font-family:'Geist','Microsoft YaHei','PingFang SC','Noto Sans SC',system-ui,sans-serif;font-size:12px;font-weight:600;fill:#1a2744}
+.sub{font-family:'Geist Mono',ui-monospace,'Consolas',monospace;font-size:9px;fill:#4a6285}
+.tag{font-family:'Geist Mono',ui-monospace,'Consolas',monospace;font-size:8px;font-weight:500;letter-spacing:0.12em;fill:#3d4f72}
+.card{font-family:'Geist Mono',ui-monospace,'Consolas',monospace;font-size:11px;fill:#1a2744}
+.card-t{font-family:'Geist Mono',ui-monospace,'Consolas',monospace;font-size:9px;fill:#4a6285}
+.alabel{font-family:'Geist Mono',ui-monospace,'Consolas',monospace;font-size:9px;fill:#3d4f72;letter-spacing:0.04em}
+.legend{font-family:'Geist','Microsoft YaHei','PingFang SC','Noto Sans SC',system-ui,sans-serif;font-size:10px;fill:#4a6285}
+</style>
+</head>
+<body>
+<div class="frame">
+<p class="eyebrow">概念模型 · ER · 03/03</p>
+<h1>概念模型 — Agent / 知识库 RAG 域</h1>
+<div class="diagram-container">
+<svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="er-concept-agent-kb-title er-concept-agent-kb-desc">
+<title id="er-concept-agent-kb-title">概念模型 — Agent / 知识库 RAG 域</title>
+<desc id="er-concept-agent-kb-desc">Agent 一对多版本快照并引用模型；知识库一对多文档、文档一对多分段构成 RAG 数据层级。</desc>
+<defs>
+<marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#3d4f72"/></marker>
+<marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#1b4f9c"/></marker>
+<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="rgba(26,39,68,0.10)"/></pattern>
+</defs>
+<rect width="100%" height="100%" fill="#f4f7fb"/>
+<line x1="205" y1="356" x2="205" y2="430" stroke="#1b4f9c" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+<rect x="253.0" y="363" width="54" height="16" fill="#f4f7fb"/><text class="alabel" x="280" y="376" text-anchor="middle">1:N 版本</text>
+<line x1="625" y1="336" x2="625" y2="400" stroke="#3d4f72" stroke-width="1.2" marker-end="url(#arrow)"/>
+<rect x="673.0" y="343" width="54" height="16" fill="#f4f7fb"/><text class="alabel" x="700" y="356" text-anchor="middle">1:N 包含</text>
+<line x1="750" y1="470" x2="930" y2="470" stroke="#3d4f72" stroke-width="1.2" marker-end="url(#arrow)"/>
+<rect x="813.0" y="445" width="54" height="16" fill="#f4f7fb"/><text class="alabel" x="840" y="458" text-anchor="middle">1:N 切分</text>
+<rect x="80" y="150" width="250" height="206" rx="6" fill="#f4f7fb"/>
+<rect x="80" y="150" width="250" height="206" rx="6" fill="#ffffff" stroke="#1b4f9c" stroke-width="1.2"/>
+<rect x="80" y="150" width="250" height="34" rx="6" fill="rgba(27,79,156,0.08)"/>
+<rect x="90" y="158" width="44" height="14" rx="2" fill="transparent" stroke="#1b4f9c" stroke-opacity="0.4" stroke-width="0.8"/>
+<text class="tag" x="94" y="169">ENTITY</text>
+<text class="n" x="144" y="172">Agent</text>
+<line x1="80" y1="184" x2="330" y2="184" stroke="rgba(26,39,68,0.12)" stroke-width="1"/>
+<text class="sub" x="92" y="199"># id : bigint</text>
+<text class="sub" x="92" y="219">name : varchar(200)</text>
+<text class="sub" x="92" y="239">type : varchar(50)</text>
+<text class="sub" x="92" y="259">status : varchar(50)</text>
+<text class="sub" x="92" y="279">→ model_id : bigint FK (SET NULL)</text>
+<text class="sub" x="92" y="299">config : json</text>
+<text class="sub" x="92" y="319">success_rate : numeric</text>
+<text class="sub" x="92" y="339">version : varchar(50)</text>
+<rect x="80" y="430" width="250" height="166" rx="6" fill="#f4f7fb"/>
+<rect x="80" y="430" width="250" height="166" rx="6" fill="#ffffff" stroke="#3d4f72" stroke-width="1"/>
+<rect x="90" y="438" width="44" height="14" rx="2" fill="transparent" stroke="#3d4f72" stroke-opacity="0.4" stroke-width="0.8"/>
+<text class="tag" x="94" y="449">ENTITY</text>
+<text class="n" x="144" y="452">AgentVersion</text>
+<line x1="80" y1="464" x2="330" y2="464" stroke="rgba(26,39,68,0.12)" stroke-width="1"/>
+<text class="sub" x="92" y="479"># id : bigint</text>
+<text class="sub" x="92" y="499">→ agent_id : bigint FK</text>
+<text class="sub" x="92" y="519">version : varchar(50)</text>
+<text class="sub" x="92" y="539">config : json (快照)</text>
+<text class="sub" x="92" y="559">is_current : bool</text>
+<text class="sub" x="92" y="579">published_at : datetime</text>
+<rect x="500" y="150" width="250" height="186" rx="6" fill="#f4f7fb"/>
+<rect x="500" y="150" width="250" height="186" rx="6" fill="#ffffff" stroke="#3d4f72" stroke-width="1"/>
+<rect x="510" y="158" width="44" height="14" rx="2" fill="transparent" stroke="#3d4f72" stroke-opacity="0.4" stroke-width="0.8"/>
+<text class="tag" x="514" y="169">ENTITY</text>
+<text class="n" x="564" y="172">KnowledgeBase</text>
+<line x1="500" y1="184" x2="750" y2="184" stroke="rgba(26,39,68,0.12)" stroke-width="1"/>
+<text class="sub" x="512" y="199"># id : bigint</text>
+<text class="sub" x="512" y="219">name : varchar(200)</text>
+<text class="sub" x="512" y="239">status : varchar(50)</text>
+<text class="sub" x="512" y="259">embedding_model : varchar(100)</text>
+<text class="sub" x="512" y="279">chunk_method / size</text>
+<text class="sub" x="512" y="299">retrieval_strategy</text>
+<text class="sub" x="512" y="319">top_k : int</text>
+<rect x="500" y="400" width="250" height="186" rx="6" fill="#f4f7fb"/>
+<rect x="500" y="400" width="250" height="186" rx="6" fill="#ffffff" stroke="#3d4f72" stroke-width="1"/>
+<rect x="510" y="408" width="44" height="14" rx="2" fill="transparent" stroke="#3d4f72" stroke-opacity="0.4" stroke-width="0.8"/>
+<text class="tag" x="514" y="419">ENTITY</text>
+<text class="n" x="564" y="422">Document</text>
+<line x1="500" y1="434" x2="750" y2="434" stroke="rgba(26,39,68,0.12)" stroke-width="1"/>
+<text class="sub" x="512" y="449"># id : bigint</text>
+<text class="sub" x="512" y="469">→ knowledge_base_id FK</text>
+<text class="sub" x="512" y="489">file_name : varchar(500)</text>
+<text class="sub" x="512" y="509">file_type : varchar(50)</text>
+<text class="sub" x="512" y="529">status : varchar(50)</text>
+<text class="sub" x="512" y="549">minio_path : varchar(1000)</text>
+<text class="sub" x="512" y="569">word_count : int</text>
+<rect x="930" y="400" width="250" height="186" rx="6" fill="#f4f7fb"/>
+<rect x="930" y="400" width="250" height="186" rx="6" fill="#ffffff" stroke="#3d4f72" stroke-width="1"/>
+<rect x="940" y="408" width="44" height="14" rx="2" fill="transparent" stroke="#3d4f72" stroke-opacity="0.4" stroke-width="0.8"/>
+<text class="tag" x="944" y="419">ENTITY</text>
+<text class="n" x="994" y="422">Segment</text>
+<line x1="930" y1="434" x2="1180" y2="434" stroke="rgba(26,39,68,0.12)" stroke-width="1"/>
+<text class="sub" x="942" y="449"># id : bigint</text>
+<text class="sub" x="942" y="469">→ knowledge_base_id FK</text>
+<text class="sub" x="942" y="489">→ document_id FK</text>
+<text class="sub" x="942" y="509">position : int</text>
+<text class="sub" x="942" y="529">content : text</text>
+<text class="sub" x="942" y="549">token_count : int</text>
+<text class="sub" x="942" y="569">hit_count : int</text>
+<line x1="60" y1="658" x2="1220" y2="658" stroke="rgba(26,39,68,0.12)" stroke-width="1"/>
+<line x1="60" y1="674" x2="84" y2="674" stroke="#1b4f9c" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+<text class="legend" x="90" y="678">版本快照（focal: Agent）</text>
+<line x1="328" y1="674" x2="352" y2="674" stroke="#3d4f72" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text class="legend" x="358" y="678">RAG 层级关系</text>
+</svg>
+</div>
+</div>
+</body>
+</html>

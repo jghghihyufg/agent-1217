@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>物理模型 — Agent / 版本</title><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--paper:#f4f7fb;--ink:#1a2744;--muted:#3d4f72}
+body{font-family:'Geist','Microsoft YaHei','PingFang SC','Noto Sans SC',system-ui,sans-serif;background:var(--paper);color:var(--ink);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:1.2rem}
+.frame{max-width:1280px;width:100%}.diagram-container{width:100%;overflow-x:auto}
+.eyebrow{font-family:'Geist Mono',ui-monospace,'Consolas',monospace;font-size:.66rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:.4rem}
+h1{font-family:'Instrument Serif','Noto Serif SC','Microsoft YaHei',serif;font-size:1.5rem;font-weight:400;letter-spacing:-.01em;color:var(--ink);margin-bottom:1rem}
+svg{width:100%;min-width:1280px;display:block}
+@media print{.diagram-container{overflow-x:visible}svg{min-width:0}}
+.n{font-family:'Geist','Microsoft YaHei','PingFang SC','Noto Sans SC',system-ui,sans-serif;font-size:12px;font-weight:600;fill:#1a2744}
+.sub{font-family:'Geist Mono',ui-monospace,'Consolas',monospace;font-size:9px;fill:#4a6285}
+.tag{font-family:'Geist Mono',ui-monospace,'Consolas',monospace;font-size:8px;font-weight:500;letter-spacing:.12em;fill:#3d4f72}
+.card{font-family:'Geist Mono',ui-monospace,'Consolas',monospace;font-size:11px;fill:#1a2744}
+.card-t{font-family:'Geist Mono',ui-monospace,'Consolas',monospace;font-size:9px;fill:#4a6285}
+.alabel{font-family:'Geist Mono',ui-monospace,'Consolas',monospace;font-size:9px;fill:#3d4f72;letter-spacing:.04em}
+.legend{font-family:'Geist','Microsoft YaHei','PingFang SC','Noto Sans SC',system-ui,sans-serif;font-size:10px;fill:#4a6285}
+</style></head><body><div class="frame">
+<p class="eyebrow">物理模型 · DB Schema · 04/04</p><h1>物理模型 — Agent / 版本域（2 表）</h1>
+<div class="diagram-container">
+<svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="er-physical-agent-title er-physical-agent-desc">
+<title id="er-physical-agent-title">物理模型 Agent 与版本表</title>
+<desc id="er-physical-agent-desc">Agent 表与其 AgentVersion 版本快照表的列级结构，外键 agent_id 级联删除。</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#3d4f72"/></marker>
+<marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#1b4f9c"/></marker></defs>
+<rect width="100%" height="100%" fill="#f4f7fb"/>
+<line x1="490" y1="396" x2="490" y2="470" stroke="#1b4f9c" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+<rect x="508.5" y="407" width="103" height="16" fill="#f4f7fb"/><text class="alabel" x="560" y="420" text-anchor="middle">CASCADE · 1:N</text>
+<line x1="60" y1="668" x2="1220" y2="658" stroke="rgba(26,39,68,0.12)" stroke-width="1"/>
+<line x1="60" y1="674" x2="84" y2="674" stroke="#1b4f9c" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+<text class="legend" x="90" y="678">ON DELETE CASCADE（focal: agents）</text>
+<text class="legend" x="520" y="678">版本快照表：保存 config JSON，is_current 标记当前版本</text>
+</svg></div></div></body></html>

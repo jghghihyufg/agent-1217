@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>物理模型 — RBAC 权限域（5 表）</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--paper:#f4f7fb;--ink:#1a2744;--muted:#3d4f72;--soft:#4a6285;--accent:#1b4f9c;--rule:rgba(26,39,68,0.12)}
+body{font-family:'Geist','Microsoft YaHei','PingFang SC','Noto Sans SC',system-ui,sans-serif;background:var(--paper);color:var(--ink);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:1.2rem}
+.frame{max-width:1280px;width:100%}
+.diagram-container{width:100%;overflow-x:auto}
+.eyebrow{font-family:'Geist Mono',ui-monospace,'Consolas',monospace;font-size:0.66rem;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);margin-bottom:0.4rem}
+h1{font-family:'Instrument Serif','Noto Serif SC','Microsoft YaHei',serif;font-size:1.5rem;font-weight:400;letter-spacing:-0.01em;line-height:1.15;color:var(--ink);margin-bottom:1rem}
+svg{width:100%;min-width:1280px;display:block}
+@media print{.diagram-container{overflow-x:visible}svg{min-width:0}}
+.n{font-family:'Geist','Microsoft YaHei','PingFang SC','Noto Sans SC',system-ui,sans-serif;font-size:12px;font-weight:600;fill:#1a2744}
+.sub{font-family:'Geist Mono',ui-monospace,'Consolas',monospace;font-size:9px;fill:#4a6285}
+.tag{font-family:'Geist Mono',ui-monospace,'Consolas',monospace;font-size:8px;font-weight:500;letter-spacing:0.12em;fill:#3d4f72}
+.card{font-family:'Geist Mono',ui-monospace,'Consolas',monospace;font-size:11px;fill:#1a2744}
+.card-t{font-family:'Geist Mono',ui-monospace,'Consolas',monospace;font-size:9px;fill:#4a6285}
+.alabel{font-family:'Geist Mono',ui-monospace,'Consolas',monospace;font-size:9px;fill:#3d4f72;letter-spacing:0.04em}
+.legend{font-family:'Geist','Microsoft YaHei','PingFang SC','Noto Sans SC',system-ui,sans-serif;font-size:10px;fill:#4a6285}
+</style>
+</head>
+<body>
+<div class="frame">
+<p class="eyebrow">物理模型 · DB Schema · 01/03</p>
+<h1>物理模型 — RBAC 权限域（5 表）</h1>
+<div class="diagram-container">
+<svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="er-physical-rbac-title er-physical-rbac-desc">
+<title id="er-physical-rbac-title">物理模型 — RBAC 权限域（5 表）</title>
+<desc id="er-physical-rbac-desc">用户角色、角色权限两张关联表均以复合主键防重复，外键全部 ON DELETE CASCADE。</desc>
+<defs>
+<marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#3d4f72"/></marker>
+<marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#1b4f9c"/></marker>
+<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="rgba(26,39,68,0.10)"/></pattern>
+</defs>
+<rect width="100%" height="100%" fill="#f4f7fb"/>
+<line x1="200" y1="174" x2="200" y2="430" stroke="#1b4f9c" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+<rect x="169.5" y="403" width="61" height="16" fill="#f4f7fb"/><text class="alabel" x="200" y="416" text-anchor="middle">CASCADE</text>
+<path d="M690 174 V410 H420 Q410 410 410 420 V445" fill="none" stroke="#3d4f72" stroke-width="1.2" marker-end="url(#arrow)"/>
+<rect x="529.5" y="387" width="61" height="16" fill="#f4f7fb"/><text class="alabel" x="560" y="400" text-anchor="middle">CASCADE</text>
+<line x1="702" y1="174" x2="702" y2="430" stroke="#3d4f72" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M1090 174 V400 H860 Q850 400 850 410 V440" fill="none" stroke="#3d4f72" stroke-width="1.2" marker-end="url(#arrow)"/>
+<rect x="949.5" y="379" width="61" height="16" fill="#f4f7fb"/><text class="alabel" x="980" y="392" text-anchor="middle">CASCADE</text>
+<rect x="120" y="120" width="300" height="246" rx="6" fill="#f4f7fb"/>
+<rect x="120" y="120" width="300" height="246" rx="6" fill="#ffffff" stroke="#b7c3d4" stroke-width="1"/>
+<rect x="128" y="127" width="34" height="13" rx="2" fill="transparent" stroke="#b7c3d4" stroke-opacity="0.5" stroke-width="0.8"/>
+<text class="tag" x="131" y="137">TABLE</text>
+<text class="n" x="170" y="140">users</text>
+<line x1="120" y1="150" x2="420" y2="150" stroke="rgba(26,39,68,0.12)" stroke-width="1"/>
+<rect x="132" y="156" width="26" height="12" rx="2" fill="#1b4f9c"/>
+<text class="tag" x="136" y="165" fill="#ffffff">PK</text>
+<text class="card" x="166" y="166">id</text>
+<text class="card-t" x="410" y="166" text-anchor="end">bigint</text>
+<rect x="122" y="174" width="296" height="24" fill="rgba(26,39,68,0.02)"/>
+<rect x="132" y="180" width="26" height="12" rx="2" fill="#eef3fa"/>
+<text class="tag" x="136" y="189" fill="#3d4f72">UQ</text>
+<text class="card" x="166" y="190">username</text>
+<text class="card-t" x="410" y="190" text-anchor="end">varchar(50)</text>
+<rect x="132" y="204" width="26" height="12" rx="2" fill="#eef3fa"/>
+<text class="tag" x="136" y="213" fill="#3d4f72">UQ</text>
+<text class="card" x="166" y="214">email</text>
+<text class="card-t" x="410" y="214" text-anchor="end">varchar(100)</text>
+<rect x="122" y="222" width="296" height="24" fill="rgba(26,39,68,0.02)"/>
+<text class="card" x="132" y="238">hashed_password</text>
+<text class="card-t" x="410" y="238" text-anchor="end">varchar(255)</text>
+<text class="card" x="132" y="262">is_active</text>
+<text class="card-t" x="410" y="262" text-anchor="end">tinyint(1)</text>
+<rect x="122" y="270" width="296" height="24" fill="rgba(26,39,68,0.02)"/>
+<text class="card" x="132" y="286">is_superuser</text>
+<text class="card-t" x="410" y="286" text-anchor="end">tinyint(1)</text>
+<text class="card" x="132" y="310">last_login</text>
+<text class="card-t" x="410" y="310" text-anchor="end">datetime</text>
+<rect x="122" y="318" width="296" height="24" fill="rgba(26,39,68,0.02)"/>
+<text class="card" x="132" y="334">created_at</text>
+<text class="card-t" x="410" y="334" text-anchor="end">datetime</text>
+<rect x="560" y="120" width="260" height="174" rx="6" fill="#f4f7fb"/>
+<rect x="560" y="120" width="260" height="174" rx="6" fill="#ffffff" stroke="#b7c3d4" stroke-width="1"/>
+<rect x="568" y="127" width="34" height="13" rx="2" fill="transparent" stroke="#b7c3d4" stroke-opacity="0.5" stroke-width="0.8"/>
+<text class="tag" x="571" y="137">TABLE</text>
+<text class="n" x="610" y="140">roles</text>
+<line x1="560" y1="150" x2="820" y2="150" stroke="rgba(26,39,68,0.12)" stroke-width="1"/>
+<rect x="572" y="156" width="26" height="12" rx="2" fill="#1b4f9c"/>
+<text class="tag" x="576" y="165" fill="#ffffff">PK</text>
+<text class="card" x="606" y="166">id</text>
+<text class="card-t" x="810" y="166" text-anchor="end">bigint</text>
+<rect x="562" y="174" width="256" height="24" fill="rgba(26,39,68,0.02)"/>
+<rect x="572" y="180" width="26" height="12" rx="2" fill="#eef3fa"/>
+<text class="tag" x="576" y="189" fill="#3d4f72">UQ</text>
+<text class="card" x="606" y="190">code</text>
+<text class="card-t" x="810" y="190" text-anchor="end">varchar(100)</text>
+<text class="card" x="572" y="214">name</text>
+<text class="card-t" x="810" y="214" text-anchor="end">varchar(100)</text>
+<rect x="562" y="222" width="256" height="24" fill="rgba(26,39,68,0.02)"/>
+<text class="card" x="572" y="238">description</text>
+<text class="card-t" x="810" y="238" text-anchor="end">varchar(200)</text>
+<text class="card" x="572" y="262">created_at</text>
+<text class="card-t" x="810" y="262" text-anchor="end">datetime</text>
+<rect x="960" y="120" width="260" height="174" rx="6" fill="#f4f7fb"/>
+<rect x="960" y="120" width="260" height="174" rx="6" fill="#ffffff" stroke="#b7c3d4" stroke-width="1"/>
+<rect x="968" y="127" width="34" height="13" rx="2" fill="transparent" stroke="#b7c3d4" stroke-opacity="0.5" stroke-width="0.8"/>
+<text class="tag" x="971" y="137">TABLE</text>
+<text class="n" x="1010" y="140">permissions</text>
+<line x1="960" y1="150" x2="1220" y2="150" stroke="rgba(26,39,68,0.12)" stroke-width="1"/>
+<rect x="972" y="156" width="26" height="12" rx="2" fill="#1b4f9c"/>
+<text class="tag" x="976" y="165" fill="#ffffff">PK</text>
+<text class="card" x="1006" y="166">id</text>
+<text class="card-t" x="1210" y="166" text-anchor="end">bigint</text>
+<rect x="962" y="174" width="256" height="24" fill="rgba(26,39,68,0.02)"/>
+<rect x="972" y="180" width="26" height="12" rx="2" fill="#eef3fa"/>
+<text class="tag" x="976" y="189" fill="#3d4f72">UQ</text>
+<text class="card" x="1006" y="190">code</text>
+<text class="card-t" x="1210" y="190" text-anchor="end">varchar(100)</text>
+<text class="card" x="972" y="214">name</text>
+<text class="card-t" x="1210" y="214" text-anchor="end">varchar(100)</text>
+<rect x="962" y="222" width="256" height="24" fill="rgba(26,39,68,0.02)"/>
+<text class="card" x="972" y="238">description</text>
+<text class="card-t" x="1210" y="238" text-anchor="end">varchar(200)</text>
+<text class="card" x="972" y="262">created_at</text>
+<text class="card-t" x="1210" y="262" text-anchor="end">datetime</text>
+<rect x="120" y="430" width="300" height="126" rx="6" fill="#f4f7fb"/>
+<rect x="120" y="430" width="300" height="126" rx="6" fill="#ffffff" stroke="#1b4f9c" stroke-width="1.2"/>
+<path d="M120 436 a6 6 0 0 1 6 -6 h288 a6 6 0 0 1 6 6 v28 h-300 z" fill="rgba(27,79,156,0.08)"/>
+<rect x="128" y="437" width="34" height="13" rx="2" fill="transparent" stroke="#1b4f9c" stroke-opacity="0.5" stroke-width="0.8"/>
+<text class="tag" x="131" y="447">TABLE</text>
+<text class="n" x="170" y="450">user_roles</text>
+<line x1="120" y1="460" x2="420" y2="460" stroke="rgba(26,39,68,0.12)" stroke-width="1"/>
+<rect x="132" y="466" width="34" height="12" rx="2" fill="#1b4f9c"/>
+<text class="tag" x="136" y="475" fill="#ffffff">PK,FK</text>
+<text class="card" x="174" y="476">user_id</text>
+<text class="card-t" x="410" y="476" text-anchor="end">bigint</text>
+<rect x="122" y="484" width="296" height="24" fill="rgba(26,39,68,0.02)"/>
+<rect x="132" y="490" width="34" height="12" rx="2" fill="#1b4f9c"/>
+<text class="tag" x="136" y="499" fill="#ffffff">PK,FK</text>
+<text class="card" x="174" y="500">role_id</text>
+<text class="card-t" x="410" y="500" text-anchor="end">bigint</text>
+<text class="card" x="132" y="524"></text>
+<text class="card-t" x="410" y="524" text-anchor="end"></text>
+<rect x="122" y="532" width="296" height="24" fill="rgba(26,39,68,0.02)"/>
+<text class="card" x="132" y="548">复合主键防重复</text>
+<text class="card-t" x="410" y="548" text-anchor="end"></text>
+<rect x="560" y="430" width="260" height="126" rx="6" fill="#f4f7fb"/>
+<rect x="560" y="430" width="260" height="126" rx="6" fill="#ffffff" stroke="#b7c3d4" stroke-width="1"/>
+<rect x="568" y="437" width="34" height="13" rx="2" fill="transparent" stroke="#b7c3d4" stroke-opacity="0.5" stroke-width="0.8"/>
+<text class="tag" x="571" y="447">TABLE</text>
+<text class="n" x="610" y="450">role_permissions</text>
+<line x1="560" y1="460" x2="820" y2="460" stroke="rgba(26,39,68,0.12)" stroke-width="1"/>
+<rect x="572" y="466" width="34" height="12" rx="2" fill="#1b4f9c"/>
+<text class="tag" x="576" y="475" fill="#ffffff">PK,FK</text>
+<text class="card" x="614" y="476">role_id</text>
+<text class="card-t" x="810" y="476" text-anchor="end">bigint</text>
+<rect x="562" y="484" width="256" height="24" fill="rgba(26,39,68,0.02)"/>
+<rect x="572" y="490" width="34" height="12" rx="2" fill="#1b4f9c"/>
+<text class="tag" x="576" y="499" fill="#ffffff">PK,FK</text>
+<text class="card" x="614" y="500">permission_id</text>
+<text class="card-t" x="810" y="500" text-anchor="end">bigint</text>
+<text class="card" x="572" y="524"></text>
+<text class="card-t" x="810" y="524" text-anchor="end"></text>
+<rect x="562" y="532" width="256" height="24" fill="rgba(26,39,68,0.02)"/>
+<text class="card" x="572" y="548">复合主键防重复</text>
+<text class="card-t" x="810" y="548" text-anchor="end"></text>
+<line x1="60" y1="658" x2="1220" y2="658" stroke="rgba(26,39,68,0.12)" stroke-width="1"/>
+<line x1="60" y1="674" x2="84" y2="674" stroke="#1b4f9c" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+<text class="legend" x="90" y="678">ON DELETE CASCADE（focal）</text>
+<line x1="394" y1="674" x2="418" y2="674" stroke="#3d4f72" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text class="legend" x="424" y="678">FK 列级引用</text>
+</svg>
+</div>
+</div>
+</body>
+</html>

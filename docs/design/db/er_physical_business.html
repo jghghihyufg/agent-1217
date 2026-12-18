@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>物理模型 — 业务核心域</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--paper:#f4f7fb;--ink:#1a2744;--muted:#3d4f72;--soft:#4a6285;--accent:#1b4f9c;--rule:rgba(26,39,68,0.12)}
+body{font-family:'Geist','Microsoft YaHei','PingFang SC','Noto Sans SC',system-ui,sans-serif;background:var(--paper);color:var(--ink);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:1.2rem}
+.frame{max-width:1280px;width:100%}
+.diagram-container{width:100%;overflow-x:auto}
+.eyebrow{font-family:'Geist Mono',ui-monospace,'Consolas',monospace;font-size:0.66rem;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);margin-bottom:0.4rem}
+h1{font-family:'Instrument Serif','Noto Serif SC','Microsoft YaHei',serif;font-size:1.5rem;font-weight:400;letter-spacing:-0.01em;line-height:1.15;color:var(--ink);margin-bottom:1rem}
+svg{width:100%;min-width:1280px;display:block}
+@media print{.diagram-container{overflow-x:visible}svg{min-width:0}}
+.n{font-family:'Geist','Microsoft YaHei','PingFang SC','Noto Sans SC',system-ui,sans-serif;font-size:12px;font-weight:600;fill:#1a2744}
+.sub{font-family:'Geist Mono',ui-monospace,'Consolas',monospace;font-size:9px;fill:#4a6285}
+.tag{font-family:'Geist Mono',ui-monospace,'Consolas',monospace;font-size:8px;font-weight:500;letter-spacing:0.12em;fill:#3d4f72}
+.card{font-family:'Geist Mono',ui-monospace,'Consolas',monospace;font-size:11px;fill:#1a2744}
+.card-t{font-family:'Geist Mono',ui-monospace,'Consolas',monospace;font-size:9px;fill:#4a6285}
+.alabel{font-family:'Geist Mono',ui-monospace,'Consolas',monospace;font-size:9px;fill:#3d4f72;letter-spacing:0.04em}
+.legend{font-family:'Geist','Microsoft YaHei','PingFang SC','Noto Sans SC',system-ui,sans-serif;font-size:10px;fill:#4a6285}
+</style>
+</head>
+<body>
+<div class="frame">
+<p class="eyebrow">物理模型 · DB Schema · 02/03</p>
+<h1>物理模型 — 业务核心域</h1>
+<div class="diagram-container">
+<svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="er-physical-business-title er-physical-business-desc">
+<title id="er-physical-business-title">物理模型 — 业务核心域</title>
+<desc id="er-physical-business-desc">供应商级联模型、模型被 Agent 以 SET NULL 引用、Prompt 级联版本；工具为独立实体。</desc>
+<defs>
+<marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#3d4f72"/></marker>
+<marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#1b4f9c"/></marker>
+<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="rgba(26,39,68,0.10)"/></pattern>
+</defs>
+<rect width="100%" height="100%" fill="#f4f7fb"/>
+<line x1="320" y1="174" x2="400" y2="174" stroke="#1b4f9c" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+<rect x="329.5" y="149" width="61" height="16" fill="#f4f7fb"/><text class="alabel" x="360" y="162" text-anchor="middle">CASCADE</text>
+<line x1="680" y1="222" x2="780" y2="222" stroke="#3d4f72" stroke-width="1.2" marker-end="url(#arrow)"/>
+<rect x="696.0" y="197" width="68" height="16" fill="#f4f7fb"/><text class="alabel" x="730" y="210" text-anchor="middle">SET NULL</text>
+<line x1="380" y1="484" x2="460" y2="484" stroke="#3d4f72" stroke-width="1.2" marker-end="url(#arrow)"/>
+<rect x="389.5" y="459" width="61" height="16" fill="#f4f7fb"/><text class="alabel" x="420" y="472" text-anchor="middle">CASCADE</text>
+<rect x="80" y="120" width="240" height="198" rx="6" fill="#f4f7fb"/>
+<rect x="80" y="120" width="240" height="198" rx="6" fill="#ffffff" stroke="#b7c3d4" stroke-width="1"/>
+<rect x="88" y="127" width="34" height="13" rx="2" fill="transparent" stroke="#b7c3d4" stroke-opacity="0.5" stroke-width="0.8"/>
+<text class="tag" x="91" y="137">TABLE</text>
+<text class="n" x="130" y="140">model_providers</text>
+<line x1="80" y1="150" x2="320" y2="150" stroke="rgba(26,39,68,0.12)" stroke-width="1"/>
+<rect x="92" y="156" width="26" height="12" rx="2" fill="#1b4f9c"/>
+<text class="tag" x="96" y="165" fill="#ffffff">PK</text>
+<text class="card" x="126" y="166">id</text>
+<text class="card-t" x="310" y="166" text-anchor="end">bigint</text>
+<rect x="82" y="174" width="236" height="24" fill="rgba(26,39,68,0.02)"/>
+<text class="card" x="92" y="190">name</text>
+<text class="card-t" x="310" y="190" text-anchor="end">varchar(100)</text>
+<text class="card" x="92" y="214">type</text>
+<text class="card-t" x="310" y="214" text-anchor="end">varchar(50)</text>
+<rect x="82" y="222" width="236" height="24" fill="rgba(26,39,68,0.02)"/>
+<text class="card" x="92" y="238">status</text>
+<text class="card-t" x="310" y="238" text-anchor="end">varchar(50)</text>
+<text class="card" x="92" y="262">endpoint</text>
+<text class="card-t" x="310" y="262" text-anchor="end">varchar(500)</text>
+<rect x="82" y="270" width="236" height="24" fill="rgba(26,39,68,0.02)"/>
+<text class="card" x="92" y="286">api_key</text>
+<text class="card-t" x="310" y="286" text-anchor="end">text</text>
+<rect x="400" y="120" width="280" height="246" rx="6" fill="#f4f7fb"/>
+<rect x="400" y="120" width="280" height="246" rx="6" fill="#ffffff" stroke="#1b4f9c" stroke-width="1.2"/>
+<path d="M400 126 a6 6 0 0 1 6 -6 h268 a6 6 0 0 1 6 6 v28 h-280 z" fill="rgba(27,79,156,0.08)"/>
+<rect x="408" y="127" width="34" height="13" rx="2" fill="transparent" stroke="#1b4f9c" stroke-opacity="0.5" stroke-width="0.8"/>
+<text class="tag" x="411" y="137">TABLE</text>
+<text class="n" x="450" y="140">models</text>
+<line x1="400" y1="150" x2="680" y2="150" stroke="rgba(26,39,68,0.12)" stroke-width="1"/>
+<rect x="412" y="156" width="26" height="12" rx="2" fill="#1b4f9c"/>
+<text class="tag" x="416" y="165" fill="#ffffff">PK</text>
+<text class="card" x="446" y="166">id</text>
+<text class="card-t" x="670" y="166" text-anchor="end">bigint</text>
+<rect x="402" y="174" width="276" height="24" fill="rgba(26,39,68,0.02)"/>
+<rect x="412" y="180" width="26" height="12" rx="2" fill="#eef3fa"/>
+<text class="tag" x="416" y="189" fill="#3d4f72">UQ</text>
+<text class="card" x="446" y="190">model_id</text>
+<text class="card-t" x="670" y="190" text-anchor="end">varchar(100)</text>
+<rect x="412" y="204" width="26" height="12" rx="2" fill="#eef3fa"/>
+<text class="tag" x="416" y="213" fill="#3d4f72">FK</text>
+<text class="card" x="446" y="214">→ provider_id</text>
+<text class="card-t" x="670" y="214" text-anchor="end">bigint</text>
+<rect x="402" y="222" width="276" height="24" fill="rgba(26,39,68,0.02)"/>
+<text class="card" x="412" y="238">context_length</text>
+<text class="card-t" x="670" y="238" text-anchor="end">int</text>
+<text class="card" x="412" y="262">input_price</text>
+<text class="card-t" x="670" y="262" text-anchor="end">decimal(10,6)</text>
+<rect x="402" y="270" width="276" height="24" fill="rgba(26,39,68,0.02)"/>
+<text class="card" x="412" y="286">output_price</text>
+<text class="card-t" x="670" y="286" text-anchor="end">decimal(10,6)</text>
+<text class="card" x="412" y="310">is_default</text>
+<text class="card-t" x="670" y="310" text-anchor="end">tinyint(1)</text>
+<rect x="402" y="318" width="276" height="24" fill="rgba(26,39,68,0.02)"/>
+<text class="card" x="412" y="334">status</text>
+<text class="card-t" x="670" y="334" text-anchor="end">varchar(50)</text>
+<rect x="780" y="120" width="300" height="222" rx="6" fill="#f4f7fb"/>
+<rect x="780" y="120" width="300" height="222" rx="6" fill="#ffffff" stroke="#b7c3d4" stroke-width="1"/>
+<rect x="788" y="127" width="34" height="13" rx="2" fill="transparent" stroke="#b7c3d4" stroke-opacity="0.5" stroke-width="0.8"/>
+<text class="tag" x="791" y="137">TABLE</text>
+<text class="n" x="830" y="140">agents</text>
+<line x1="780" y1="150" x2="1080" y2="150" stroke="rgba(26,39,68,0.12)" stroke-width="1"/>
+<rect x="792" y="156" width="26" height="12" rx="2" fill="#1b4f9c"/>
+<text class="tag" x="796" y="165" fill="#ffffff">PK</text>
+<text class="card" x="826" y="166">id</text>
+<text class="card-t" x="1070" y="166" text-anchor="end">bigint</text>
+<rect x="782" y="174" width="296" height="24" fill="rgba(26,39,68,0.02)"/>
+<text class="card" x="792" y="190">name</text>
+<text class="card-t" x="1070" y="190" text-anchor="end">varchar(200)</text>
+<text class="card" x="792" y="214">type</text>
+<text class="card-t" x="1070" y="214" text-anchor="end">varchar(50)</text>
+<rect x="782" y="222" width="296" height="24" fill="rgba(26,39,68,0.02)"/>
+<rect x="792" y="228" width="26" height="12" rx="2" fill="#eef3fa"/>
+<text class="tag" x="796" y="237" fill="#3d4f72">FK</text>
+<text class="card" x="826" y="238">→ model_id</text>
+<text class="card-t" x="1070" y="238" text-anchor="end">bigint</text>
+<text class="card" x="792" y="262">config</text>
+<text class="card-t" x="1070" y="262" text-anchor="end">json</text>
+<rect x="782" y="270" width="296" height="24" fill="rgba(26,39,68,0.02)"/>
+<text class="card" x="792" y="286">success_rate</text>
+<text class="card-t" x="1070" y="286" text-anchor="end">decimal(5,2)</text>
+<text class="card" x="792" y="310">version</text>
+<text class="card-t" x="1070" y="310" text-anchor="end">varchar(50)</text>
+<rect x="80" y="430" width="300" height="198" rx="6" fill="#f4f7fb"/>
+<rect x="80" y="430" width="300" height="198" rx="6" fill="#ffffff" stroke="#b7c3d4" stroke-width="1"/>
+<rect x="88" y="437" width="34" height="13" rx="2" fill="transparent" stroke="#b7c3d4" stroke-opacity="0.5" stroke-width="0.8"/>
+<text class="tag" x="91" y="447">TABLE</text>
+<text class="n" x="130" y="450">prompts</text>
+<line x1="80" y1="460" x2="380" y2="460" stroke="rgba(26,39,68,0.12)" stroke-width="1"/>
+<rect x="92" y="466" width="26" height="12" rx="2" fill="#1b4f9c"/>
+<text class="tag" x="96" y="475" fill="#ffffff">PK</text>
+<text class="card" x="126" y="476">id</text>
+<text class="card-t" x="370" y="476" text-anchor="end">bigint</text>
+<rect x="82" y="484" width="296" height="24" fill="rgba(26,39,68,0.02)"/>
+<text class="card" x="92" y="500">name</text>
+<text class="card-t" x="370" y="500" text-anchor="end">varchar(200)</text>
+<text class="card" x="92" y="524">category</text>
+<text class="card-t" x="370" y="524" text-anchor="end">varchar(50)</text>
+<rect x="82" y="532" width="296" height="24" fill="rgba(26,39,68,0.02)"/>
+<text class="card" x="92" y="548">content</text>
+<text class="card-t" x="370" y="548" text-anchor="end">text</text>
+<text class="card" x="92" y="572">variables</text>
+<text class="card-t" x="370" y="572" text-anchor="end">json</text>
+<rect x="82" y="580" width="296" height="24" fill="rgba(26,39,68,0.02)"/>
+<text class="card" x="92" y="596">status</text>
+<text class="card-t" x="370" y="596" text-anchor="end">varchar(50)</text>
+<rect x="460" y="430" width="280" height="174" rx="6" fill="#f4f7fb"/>
+<rect x="460" y="430" width="280" height="174" rx="6" fill="#ffffff" stroke="#b7c3d4" stroke-width="1"/>
+<rect x="468" y="437" width="34" height="13" rx="2" fill="transparent" stroke="#b7c3d4" stroke-opacity="0.5" stroke-width="0.8"/>
+<text class="tag" x="471" y="447">TABLE</text>
+<text class="n" x="510" y="450">prompt_versions</text>
+<line x1="460" y1="460" x2="740" y2="460" stroke="rgba(26,39,68,0.12)" stroke-width="1"/>
+<rect x="472" y="466" width="26" height="12" rx="2" fill="#1b4f9c"/>
+<text class="tag" x="476" y="475" fill="#ffffff">PK</text>
+<text class="card" x="506" y="476">id</text>
+<text class="card-t" x="730" y="476" text-anchor="end">bigint</text>
+<rect x="462" y="484" width="276" height="24" fill="rgba(26,39,68,0.02)"/>
+<rect x="472" y="490" width="26" height="12" rx="2" fill="#eef3fa"/>
+<text class="tag" x="476" y="499" fill="#3d4f72">FK</text>
+<text class="card" x="506" y="500">→ prompt_id</text>
+<text class="card-t" x="730" y="500" text-anchor="end">bigint</text>
+<text class="card" x="472" y="524">version</text>
+<text class="card-t" x="730" y="524" text-anchor="end">varchar(50)</text>
+<rect x="462" y="532" width="276" height="24" fill="rgba(26,39,68,0.02)"/>
+<text class="card" x="472" y="548">content</text>
+<text class="card-t" x="730" y="548" text-anchor="end">text</text>
+<text class="card" x="472" y="572">is_current</text>
+<text class="card-t" x="730" y="572" text-anchor="end">tinyint(1)</text>
+<rect x="820" y="430" width="260" height="174" rx="6" fill="#f4f7fb"/>
+<rect x="820" y="430" width="260" height="174" rx="6" fill="#ffffff" stroke="#b7c3d4" stroke-width="1"/>
+<rect x="828" y="437" width="34" height="13" rx="2" fill="transparent" stroke="#b7c3d4" stroke-opacity="0.5" stroke-width="0.8"/>
+<text class="tag" x="831" y="447">TABLE</text>
+<text class="n" x="870" y="450">tools</text>
+<line x1="820" y1="460" x2="1080" y2="460" stroke="rgba(26,39,68,0.12)" stroke-width="1"/>
+<rect x="832" y="466" width="26" height="12" rx="2" fill="#1b4f9c"/>
+<text class="tag" x="836" y="475" fill="#ffffff">PK</text>
+<text class="card" x="866" y="476">id</text>
+<text class="card-t" x="1070" y="476" text-anchor="end">bigint</text>
+<rect x="822" y="484" width="256" height="24" fill="rgba(26,39,68,0.02)"/>
+<rect x="832" y="490" width="26" height="12" rx="2" fill="#eef3fa"/>
+<text class="tag" x="836" y="499" fill="#3d4f72">UQ</text>
+<text class="card" x="866" y="500">name</text>
+<text class="card-t" x="1070" y="500" text-anchor="end">varchar(200)</text>
+<text class="card" x="832" y="524">type</text>
+<text class="card-t" x="1070" y="524" text-anchor="end">varchar(50)</text>
+<rect x="822" y="532" width="256" height="24" fill="rgba(26,39,68,0.02)"/>
+<text class="card" x="832" y="548">config</text>
+<text class="card-t" x="1070" y="548" text-anchor="end">json</text>
+<text class="card" x="832" y="572">function_definition</text>
+<text class="card-t" x="1070" y="572" text-anchor="end">json</text>
+<line x1="60" y1="658" x2="1220" y2="658" stroke="rgba(26,39,68,0.12)" stroke-width="1"/>
+<line x1="60" y1="674" x2="84" y2="674" stroke="#1b4f9c" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+<text class="legend" x="90" y="678">ON DELETE CASCADE（focal）</text>
+<line x1="394" y1="674" x2="418" y2="674" stroke="#3d4f72" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text class="legend" x="424" y="678">SET NULL / 独立表</text>
+</svg>
+</div>
+</div>
+</body>
+</html>

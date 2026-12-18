@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>物理模型 — 知识库 RAG 域（3 表）</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--paper:#f4f7fb;--ink:#1a2744;--muted:#3d4f72;--soft:#4a6285;--accent:#1b4f9c;--rule:rgba(26,39,68,0.12)}
+body{font-family:'Geist','Microsoft YaHei','PingFang SC','Noto Sans SC',system-ui,sans-serif;background:var(--paper);color:var(--ink);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:1.2rem}
+.frame{max-width:1280px;width:100%}
+.diagram-container{width:100%;overflow-x:auto}
+.eyebrow{font-family:'Geist Mono',ui-monospace,'Consolas',monospace;font-size:0.66rem;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);margin-bottom:0.4rem}
+h1{font-family:'Instrument Serif','Noto Serif SC','Microsoft YaHei',serif;font-size:1.5rem;font-weight:400;letter-spacing:-0.01em;line-height:1.15;color:var(--ink);margin-bottom:1rem}
+svg{width:100%;min-width:1280px;display:block}
+@media print{.diagram-container{overflow-x:visible}svg{min-width:0}}
+.n{font-family:'Geist','Microsoft YaHei','PingFang SC','Noto Sans SC',system-ui,sans-serif;font-size:12px;font-weight:600;fill:#1a2744}
+.sub{font-family:'Geist Mono',ui-monospace,'Consolas',monospace;font-size:9px;fill:#4a6285}
+.tag{font-family:'Geist Mono',ui-monospace,'Consolas',monospace;font-size:8px;font-weight:500;letter-spacing:0.12em;fill:#3d4f72}
+.card{font-family:'Geist Mono',ui-monospace,'Consolas',monospace;font-size:11px;fill:#1a2744}
+.card-t{font-family:'Geist Mono',ui-monospace,'Consolas',monospace;font-size:9px;fill:#4a6285}
+.alabel{font-family:'Geist Mono',ui-monospace,'Consolas',monospace;font-size:9px;fill:#3d4f72;letter-spacing:0.04em}
+.legend{font-family:'Geist','Microsoft YaHei','PingFang SC','Noto Sans SC',system-ui,sans-serif;font-size:10px;fill:#4a6285}
+</style>
+</head>
+<body>
+<div class="frame">
+<p class="eyebrow">物理模型 · DB Schema · 03/03</p>
+<h1>物理模型 — 知识库 RAG 域（3 表）</h1>
+<div class="diagram-container">
+<svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="er-physical-knowledge-title er-physical-knowledge-desc">
+<title id="er-physical-knowledge-title">物理模型 — 知识库 RAG 域（3 表）</title>
+<desc id="er-physical-knowledge-desc">知识库级联文档与分段，文档级联分段；分段冗余持有 knowledge_base_id 便于按库检索。</desc>
+<defs>
+<marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#3d4f72"/></marker>
+<marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#1b4f9c"/></marker>
+<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="rgba(26,39,68,0.10)"/></pattern>
+</defs>
+<rect width="100%" height="100%" fill="#f4f7fb"/>
+<line x1="440" y1="202" x2="560" y2="202" stroke="#1b4f9c" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+<rect x="469.5" y="177" width="61" height="16" fill="#f4f7fb"/><text class="alabel" x="500" y="190" text-anchor="middle">CASCADE</text>
+<path d="M280 352 V420 Q280 440 300 440 H400" fill="none" stroke="#1b4f9c" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow-accent)"/>
+<rect x="309.5" y="399" width="61" height="16" fill="#f4f7fb"/><text class="alabel" x="340" y="412" text-anchor="middle">CASCADE</text>
+<path d="M720 352 V422 Q720 434 708 434 H688" fill="none" stroke="#3d4f72" stroke-width="1.2" marker-end="url(#arrow)"/>
+<rect x="729.5" y="407" width="61" height="16" fill="#f4f7fb"/><text class="alabel" x="760" y="420" text-anchor="middle">CASCADE</text>
+<rect x="120" y="130" width="320" height="246" rx="6" fill="#f4f7fb"/>
+<rect x="120" y="130" width="320" height="246" rx="6" fill="#ffffff" stroke="#1b4f9c" stroke-width="1.2"/>
+<path d="M120 136 a6 6 0 0 1 6 -6 h308 a6 6 0 0 1 6 6 v28 h-320 z" fill="rgba(27,79,156,0.08)"/>
+<rect x="128" y="137" width="34" height="13" rx="2" fill="transparent" stroke="#1b4f9c" stroke-opacity="0.5" stroke-width="0.8"/>
+<text class="tag" x="131" y="147">TABLE</text>
+<text class="n" x="170" y="150">knowledge_bases</text>
+<line x1="120" y1="160" x2="440" y2="160" stroke="rgba(26,39,68,0.12)" stroke-width="1"/>
+<rect x="132" y="166" width="26" height="12" rx="2" fill="#1b4f9c"/>
+<text class="tag" x="136" y="175" fill="#ffffff">PK</text>
+<text class="card" x="166" y="176">id</text>
+<text class="card-t" x="430" y="176" text-anchor="end">bigint</text>
+<rect x="122" y="184" width="316" height="24" fill="rgba(26,39,68,0.02)"/>
+<text class="card" x="132" y="200">name</text>
+<text class="card-t" x="430" y="200" text-anchor="end">varchar(200)</text>
+<text class="card" x="132" y="224">status</text>
+<text class="card-t" x="430" y="224" text-anchor="end">varchar(50)</text>
+<rect x="122" y="232" width="316" height="24" fill="rgba(26,39,68,0.02)"/>
+<text class="card" x="132" y="248">embedding_model</text>
+<text class="card-t" x="430" y="248" text-anchor="end">varchar(100)</text>
+<text class="card" x="132" y="272">chunk_method</text>
+<text class="card-t" x="430" y="272" text-anchor="end">varchar(20)</text>
+<rect x="122" y="280" width="316" height="24" fill="rgba(26,39,68,0.02)"/>
+<text class="card" x="132" y="296">retrieval_strategy</text>
+<text class="card-t" x="430" y="296" text-anchor="end">varchar(20)</text>
+<text class="card" x="132" y="320">top_k</text>
+<text class="card-t" x="430" y="320" text-anchor="end">int</text>
+<rect x="122" y="328" width="316" height="24" fill="rgba(26,39,68,0.02)"/>
+<text class="card" x="132" y="344">similarity_threshold</text>
+<text class="card-t" x="430" y="344" text-anchor="end">float</text>
+<rect x="560" y="130" width="320" height="222" rx="6" fill="#f4f7fb"/>
+<rect x="560" y="130" width="320" height="222" rx="6" fill="#ffffff" stroke="#b7c3d4" stroke-width="1"/>
+<rect x="568" y="137" width="34" height="13" rx="2" fill="transparent" stroke="#b7c3d4" stroke-opacity="0.5" stroke-width="0.8"/>
+<text class="tag" x="571" y="147">TABLE</text>
+<text class="n" x="610" y="150">documents</text>
+<line x1="560" y1="160" x2="880" y2="160" stroke="rgba(26,39,68,0.12)" stroke-width="1"/>
+<rect x="572" y="166" width="26" height="12" rx="2" fill="#1b4f9c"/>
+<text class="tag" x="576" y="175" fill="#ffffff">PK</text>
+<text class="card" x="606" y="176">id</text>
+<text class="card-t" x="870" y="176" text-anchor="end">bigint</text>
+<rect x="562" y="184" width="316" height="24" fill="rgba(26,39,68,0.02)"/>
+<rect x="572" y="190" width="26" height="12" rx="2" fill="#eef3fa"/>
+<text class="tag" x="576" y="199" fill="#3d4f72">FK</text>
+<text class="card" x="606" y="200">→ knowledge_base_id</text>
+<text class="card-t" x="870" y="200" text-anchor="end">bigint</text>
+<text class="card" x="572" y="224">file_name</text>
+<text class="card-t" x="870" y="224" text-anchor="end">varchar(500)</text>
+<rect x="562" y="232" width="316" height="24" fill="rgba(26,39,68,0.02)"/>
+<text class="card" x="572" y="248">file_type</text>
+<text class="card-t" x="870" y="248" text-anchor="end">varchar(50)</text>
+<text class="card" x="572" y="272">status</text>
+<text class="card-t" x="870" y="272" text-anchor="end">varchar(50)</text>
+<rect x="562" y="280" width="316" height="24" fill="rgba(26,39,68,0.02)"/>
+<text class="card" x="572" y="296">minio_path</text>
+<text class="card-t" x="870" y="296" text-anchor="end">varchar(1000)</text>
+<text class="card" x="572" y="320">word_count</text>
+<text class="card-t" x="870" y="320" text-anchor="end">int</text>
+<rect x="360" y="450" width="340" height="198" rx="6" fill="#f4f7fb"/>
+<rect x="360" y="450" width="340" height="198" rx="6" fill="#ffffff" stroke="#b7c3d4" stroke-width="1"/>
+<rect x="368" y="457" width="34" height="13" rx="2" fill="transparent" stroke="#b7c3d4" stroke-opacity="0.5" stroke-width="0.8"/>
+<text class="tag" x="371" y="467">TABLE</text>
+<text class="n" x="410" y="470">segments</text>
+<line x1="360" y1="480" x2="700" y2="480" stroke="rgba(26,39,68,0.12)" stroke-width="1"/>
+<rect x="372" y="486" width="26" height="12" rx="2" fill="#1b4f9c"/>
+<text class="tag" x="376" y="495" fill="#ffffff">PK</text>
+<text class="card" x="406" y="496">id</text>
+<text class="card-t" x="690" y="496" text-anchor="end">bigint</text>
+<rect x="362" y="504" width="336" height="24" fill="rgba(26,39,68,0.02)"/>
+<rect x="372" y="510" width="26" height="12" rx="2" fill="#eef3fa"/>
+<text class="tag" x="376" y="519" fill="#3d4f72">FK</text>
+<text class="card" x="406" y="520">→ knowledge_base_id</text>
+<text class="card-t" x="690" y="520" text-anchor="end">bigint</text>
+<rect x="372" y="534" width="26" height="12" rx="2" fill="#eef3fa"/>
+<text class="tag" x="376" y="543" fill="#3d4f72">FK</text>
+<text class="card" x="406" y="544">→ document_id</text>
+<text class="card-t" x="690" y="544" text-anchor="end">bigint</text>
+<rect x="362" y="552" width="336" height="24" fill="rgba(26,39,68,0.02)"/>
+<text class="card" x="372" y="568">position</text>
+<text class="card-t" x="690" y="568" text-anchor="end">int</text>
+<text class="card" x="372" y="592">content</text>
+<text class="card-t" x="690" y="592" text-anchor="end">text</text>
+<rect x="362" y="600" width="336" height="24" fill="rgba(26,39,68,0.02)"/>
+<text class="card" x="372" y="616">token_count</text>
+<text class="card-t" x="690" y="616" text-anchor="end">int</text>
+<text class="card" x="372" y="640">hit_count</text>
+<text class="card-t" x="690" y="640" text-anchor="end">int</text>
+<line x1="60" y1="658" x2="1220" y2="658" stroke="rgba(26,39,68,0.12)" stroke-width="1"/>
+<line x1="60" y1="674" x2="84" y2="674" stroke="#1b4f9c" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+<text class="legend" x="90" y="678">ON DELETE CASCADE（focal）</text>
+<line x1="394" y1="674" x2="418" y2="674" stroke="#3d4f72" stroke-width="1.2" stroke-dasharray="5,4"/>
+<text class="legend" x="424" y="678">冗余 FK（knowledge_base_id）</text>
+</svg>
+</div>
+</div>
+</body>
+</html>

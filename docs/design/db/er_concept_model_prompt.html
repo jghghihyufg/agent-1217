@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>概念模型 — 模型 / Prompt 域</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--paper:#f4f7fb;--ink:#1a2744;--muted:#3d4f72;--soft:#4a6285;--accent:#1b4f9c;--rule:rgba(26,39,68,0.12)}
+body{font-family:'Geist','Microsoft YaHei','PingFang SC','Noto Sans SC',system-ui,sans-serif;background:var(--paper);color:var(--ink);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:1.2rem}
+.frame{max-width:1280px;width:100%}
+.diagram-container{width:100%;overflow-x:auto}
+.eyebrow{font-family:'Geist Mono',ui-monospace,'Consolas',monospace;font-size:0.66rem;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);margin-bottom:0.4rem}
+h1{font-family:'Instrument Serif','Noto Serif SC','Microsoft YaHei',serif;font-size:1.5rem;font-weight:400;letter-spacing:-0.01em;line-height:1.15;color:var(--ink);margin-bottom:1rem}
+svg{width:100%;min-width:1280px;display:block}
+@media print{.diagram-container{overflow-x:visible}svg{min-width:0}}
+.n{font-family:'Geist','Microsoft YaHei','PingFang SC','Noto Sans SC',system-ui,sans-serif;font-size:12px;font-weight:600;fill:#1a2744}
+.sub{font-family:'Geist Mono',ui-monospace,'Consolas',monospace;font-size:9px;fill:#4a6285}
+.tag{font-family:'Geist Mono',ui-monospace,'Consolas',monospace;font-size:8px;font-weight:500;letter-spacing:0.12em;fill:#3d4f72}
+.card{font-family:'Geist Mono',ui-monospace,'Consolas',monospace;font-size:11px;fill:#1a2744}
+.card-t{font-family:'Geist Mono',ui-monospace,'Consolas',monospace;font-size:9px;fill:#4a6285}
+.alabel{font-family:'Geist Mono',ui-monospace,'Consolas',monospace;font-size:9px;fill:#3d4f72;letter-spacing:0.04em}
+.legend{font-family:'Geist','Microsoft YaHei','PingFang SC','Noto Sans SC',system-ui,sans-serif;font-size:10px;fill:#4a6285}
+</style>
+</head>
+<body>
+<div class="frame">
+<p class="eyebrow">概念模型 · ER · 02/03</p>
+<h1>概念模型 — 模型 / Prompt 域</h1>
+<div class="diagram-container">
+<svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="er-concept-model-prompt-title er-concept-model-prompt-desc">
+<title id="er-concept-model-prompt-title">概念模型 — 模型 / Prompt 域</title>
+<desc id="er-concept-model-prompt-desc">供应商一对多提供大模型；Prompt 一对多持有版本快照，当前版本由 is_current 标记。</desc>
+<defs>
+<marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#3d4f72"/></marker>
+<marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#1b4f9c"/></marker>
+<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="rgba(26,39,68,0.10)"/></pattern>
+</defs>
+<rect width="100%" height="100%" fill="#f4f7fb"/>
+<line x1="350" y1="250" x2="470" y2="250" stroke="#1b4f9c" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+<rect x="386.5" y="225" width="47" height="16" fill="#f4f7fb"/><text class="alabel" x="410" y="238" text-anchor="middle">1 : N</text>
+<line x1="400" y1="520" x2="560" y2="520" stroke="#3d4f72" stroke-width="1.2" marker-end="url(#arrow)"/>
+<rect x="456.5" y="495" width="47" height="16" fill="#f4f7fb"/><text class="alabel" x="480" y="508" text-anchor="middle">1 : N</text>
+<rect x="460.0" y="539" width="40" height="16" fill="#f4f7fb"/><text class="alabel" x="480" y="552" text-anchor="middle">版本快照</text>
+<rect x="100" y="170" width="250" height="186" rx="6" fill="#f4f7fb"/>
+<rect x="100" y="170" width="250" height="186" rx="6" fill="#ffffff" stroke="#3d4f72" stroke-width="1"/>
+<rect x="110" y="178" width="44" height="14" rx="2" fill="transparent" stroke="#3d4f72" stroke-opacity="0.4" stroke-width="0.8"/>
+<text class="tag" x="114" y="189">ENTITY</text>
+<text class="n" x="164" y="192">ModelProvider</text>
+<line x1="100" y1="204" x2="350" y2="204" stroke="rgba(26,39,68,0.12)" stroke-width="1"/>
+<text class="sub" x="112" y="219"># id : bigint</text>
+<text class="sub" x="112" y="239">name : varchar(100)</text>
+<text class="sub" x="112" y="259">type : varchar(50)</text>
+<text class="sub" x="112" y="279">status : varchar(50)</text>
+<text class="sub" x="112" y="299">endpoint : varchar(500)</text>
+<text class="sub" x="112" y="319">api_key : text (加密)</text>
+<text class="sub" x="112" y="339">description : varchar(500)</text>
+<rect x="470" y="170" width="280" height="206" rx="6" fill="#f4f7fb"/>
+<rect x="470" y="170" width="280" height="206" rx="6" fill="#ffffff" stroke="#1b4f9c" stroke-width="1.2"/>
+<rect x="470" y="170" width="280" height="34" rx="6" fill="rgba(27,79,156,0.08)"/>
+<rect x="480" y="178" width="44" height="14" rx="2" fill="transparent" stroke="#1b4f9c" stroke-opacity="0.4" stroke-width="0.8"/>
+<text class="tag" x="484" y="189">ENTITY</text>
+<text class="n" x="534" y="192">LLMModel</text>
+<line x1="470" y1="204" x2="750" y2="204" stroke="rgba(26,39,68,0.12)" stroke-width="1"/>
+<text class="sub" x="482" y="219"># id : bigint</text>
+<text class="sub" x="482" y="239">name : varchar(100)</text>
+<text class="sub" x="482" y="259">model_id : varchar(100) UQ</text>
+<text class="sub" x="482" y="279">→ provider_id : bigint FK</text>
+<text class="sub" x="482" y="299">capabilities : varchar(500)</text>
+<text class="sub" x="482" y="319">context_length : int</text>
+<text class="sub" x="482" y="339">input_price / output_price : numeric</text>
+<text class="sub" x="482" y="359">is_default : bool</text>
+<rect x="100" y="430" width="300" height="186" rx="6" fill="#f4f7fb"/>
+<rect x="100" y="430" width="300" height="186" rx="6" fill="#ffffff" stroke="#3d4f72" stroke-width="1"/>
+<rect x="110" y="438" width="44" height="14" rx="2" fill="transparent" stroke="#3d4f72" stroke-opacity="0.4" stroke-width="0.8"/>
+<text class="tag" x="114" y="449">ENTITY</text>
+<text class="n" x="164" y="452">Prompt</text>
+<line x1="100" y1="464" x2="400" y2="464" stroke="rgba(26,39,68,0.12)" stroke-width="1"/>
+<text class="sub" x="112" y="479"># id : bigint</text>
+<text class="sub" x="112" y="499">name : varchar(200)</text>
+<text class="sub" x="112" y="519">category : varchar(50)</text>
+<text class="sub" x="112" y="539">content : text</text>
+<text class="sub" x="112" y="559">variables : json</text>
+<text class="sub" x="112" y="579">version : varchar(50)</text>
+<text class="sub" x="112" y="599">status : draft/published</text>
+<rect x="560" y="430" width="290" height="186" rx="6" fill="#f4f7fb"/>
+<rect x="560" y="430" width="290" height="186" rx="6" fill="#ffffff" stroke="#3d4f72" stroke-width="1"/>
+<rect x="570" y="438" width="44" height="14" rx="2" fill="transparent" stroke="#3d4f72" stroke-opacity="0.4" stroke-width="0.8"/>
+<text class="tag" x="574" y="449">ENTITY</text>
+<text class="n" x="624" y="452">PromptVersion</text>
+<line x1="560" y1="464" x2="850" y2="464" stroke="rgba(26,39,68,0.12)" stroke-width="1"/>
+<text class="sub" x="572" y="479"># id : bigint</text>
+<text class="sub" x="572" y="499">→ prompt_id : bigint FK</text>
+<text class="sub" x="572" y="519">version : varchar(50)</text>
+<text class="sub" x="572" y="539">content : text (快照)</text>
+<text class="sub" x="572" y="559">changelog : varchar(500)</text>
+<text class="sub" x="572" y="579">is_current : bool</text>
+<text class="sub" x="572" y="599">published_at : datetime</text>
+<line x1="60" y1="658" x2="1220" y2="658" stroke="rgba(26,39,68,0.12)" stroke-width="1"/>
+<line x1="60" y1="674" x2="84" y2="674" stroke="#1b4f9c" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+<text class="legend" x="90" y="678">1 : N 一对多</text>
+<line x1="229" y1="674" x2="253" y2="674" stroke="#3d4f72" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text class="legend" x="259" y="678">版本快照关系</text>
+</svg>
+</div>
+</div>
+</body>
+</html>
